@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add 100 Random Products - Alibaba Clone</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #fff;
+        }
+        .description {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #ff6600, #ff8833);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            text-align: center;
+            margin: 10px;
+            transition: transform 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 102, 0, 0.4);
+        }
+        .btn-container {
+            text-align: center;
+        }
+        .info-box {
+            background: rgba(0, 255, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #00ff00;
+        }
+        .warning-box {
+            background: rgba(255, 165, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #ffa500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Add 100 Random Products</h1>
+        
+        <div class="description">
+            <h3>📦 What this script does:</h3>
+            <ul>
+                <li>Adds 100 diverse products across multiple categories</li>
+                <li>Includes Electronics, Fashion, Home & Garden, Sports & Fitness, Automotive, Beauty, Books, Toys, Health, Pet Supplies, and Office Supplies</li>
+                <li>Each product has realistic pricing, descriptions, and images</li>
+                <li>Adds random reviews and ratings for each product</li>
+                <li>Assigns all products to the admin seller account</li>
+                <li>Products are ready for lazy loading and show more functionality</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <strong>✅ Perfect for:</strong> Testing lazy loading, show more functionality, and product browsing with large datasets
+        </div>
+
+        <div class="warning-box">
+            <strong>⚠️ Note:</strong> This will add 100 new products to your database. Make sure you have enough storage space.
+        </div>
+
+        <div class="btn-container">
+            <a href="add_100_products.php" class="btn" onclick="return confirm('Are you sure you want to add 100 products? This action cannot be undone.')">
+                🎯 Add 100 Random Products
+            </a>
+            
+            <a href="index.php" class="btn">
+                🏠 Back to Home
+            </a>
+            
+            <a href="shop.php" class="btn">
+                🛍️ View Shop
+            </a>
+        </div>
+
+        <div class="description">
+            <h3>📊 Product Categories Included:</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 15px;">
+                <div>📱 Electronics (10 products)</div>
+                <div>👕 Fashion (10 products)</div>
+                <div>🏠 Home & Garden (10 products)</div>
+                <div>⚽ Sports & Fitness (10 products)</div>
+                <div>🚗 Automotive (10 products)</div>
+                <div>💄 Beauty & Personal Care (10 products)</div>
+                <div>📚 Books & Media (10 products)</div>
+                <div>🎮 Toys & Games (10 products)</div>
+                <div>🏥 Health & Wellness (10 products)</div>
+                <div>🐕 Pet Supplies (10 products)</div>
+                <div>📋 Office Supplies (10 products)</div>
+            </div>
+        </div>
+
+        <div class="description">
+            <h3>🔧 After Adding Products:</h3>
+            <ul>
+                <li>Implement lazy loading on shop.php</li>
+                <li>Add show more functionality after 25-30 products</li>
+                <li>Increase product card sizes for better visibility</li>
+                <li>Test infinite scroll or pagination</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Security features
+        document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+        document.addEventListener('copy', function(e) { e.preventDefault(); });
+        document.addEventListener('paste', function(e) { e.preventDefault(); });
+        document.addEventListener('cut', function(e) { e.preventDefault(); });
+        document.addEventListener('dragstart', function(e) { e.preventDefault(); });
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'F12' || 
+                (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J')) ||
+                (e.ctrlKey && e.key === 'u') ||
+                (e.ctrlKey && e.key === 's')) {
+                e.preventDefault();
+            }
+            if ((e.ctrlKey && (e.key === 'c' || e.key === 'a' || e.key === 'p')) && 
+                !['INPUT', 'TEXTAREA'].includes(e.target.tagName)) {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
