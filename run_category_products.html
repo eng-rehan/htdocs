@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Category Products</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .description {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #007bff;
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            margin: 10px;
+            transition: transform 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,123,255,0.4);
+        }
+        .categories-info {
+            background: #e8f5e8;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .category-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .category-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        .category-item h4 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+        .category-item p {
+            margin: 0;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛍️ Add Category Products</h1>
+        
+        <div class="description">
+            <h3>📋 What this script does:</h3>
+            <ul>
+                <li><strong>Creates 8 categories:</strong> Electronics, Fashion, Home & Garden, Automotive, Sports & Fitness, Beauty & Care, Books & Media, Grocery</li>
+                <li><strong>Adds 10 products per category:</strong> Total 80 products with realistic names, descriptions, and prices</li>
+                <li><strong>Sets up category filtering:</strong> Products will be filterable by category in shop.php</li>
+                <li><strong>Assigns to seller:</strong> All products assigned to seller ID 1 (admin)</li>
+                <li><strong>Adds placeholder images:</strong> Each product gets a placeholder image</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="add_category_products.php" class="btn" onclick="return confirm('This will add 80 products (10 per category). Continue?')">
+                🚀 Add Category Products
+            </a>
+        </div>
+
+        <div class="categories-info">
+            <h3>📂 Categories that will be created:</h3>
+            <div class="category-list">
+                <div class="category-item">
+                    <h4>📱 Electronics</h4>
+                    <p>10 products: iPhone, MacBook, Headphones, TV, Gaming consoles, etc.</p>
+                </div>
+                <div class="category-item">
+                    <h4>👕 Fashion</h4>
+                    <p>10 products: Shoes, Jeans, T-shirts, Dresses, Sneakers, etc.</p>
+                </div>
+                <div class="category-item">
+                    <h4>🏠 Home & Garden</h4>
+                    <p>10 products: Furniture, LED bulbs, Kitchen tools, Mattress, etc.</p>
+                </div>
+                <div class="category-item">
+                    <h4>🚗 Automotive</h4>
+                    <p>10 products: Car accessories, Phone mounts, Chargers, Dash cams, etc.</p>
+                </div>
+                <div class="category-item">
+                    <h4>⚽ Sports & Fitness</h4>
+                    <p>10 products: Yoga mats, Dumbbells, Running shoes, Protein powder, etc.</p>
+                </div>
+                <div class="category-item">
+                    <h4>🎨 Beauty & Care</h4>
+                    <p>10 products: Skincare, Makeup, Hair dryer, Moisturizers, etc.</p>
+                </div>
+                <div class="category-item">
+                    <h4>📚 Books & Media</h4>
+                    <p>10 products: Programming books, Fiction, Cookbooks, Self-help, etc.</p>
+                </div>
+                <div class="category-item">
+                    <h4>🛒 Grocery</h4>
+                    <p>10 products: Organic honey, Olive oil, Quinoa, Nuts, Tea, etc.</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; padding: 20px; background: #fff3cd; border-radius: 10px; border-left: 4px solid #ffc107;">
+            <h4>⚠️ Important Notes:</h4>
+            <ul>
+                <li>Make sure your database connection is working properly</li>
+                <li>This script will create new categories and products</li>
+                <li>Products will be assigned to seller ID 1 (admin user)</li>
+                <li>All products will have 100 stock quantity and 'active' status</li>
+                <li>After running, you can test category filtering in shop.php</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

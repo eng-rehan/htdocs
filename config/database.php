@@ -53,13 +53,22 @@ class Database {
     
     public function update($table, $data, $where, $whereParams = []) {
         $set = [];
+        $params = [];
+        $paramIndex = 1;
+        
+        // Handle SET clause with positional parameters
         foreach ($data as $key => $value) {
-            $set[] = "{$key} = :{$key}";
+            $set[] = "{$key} = ?";
+            $params[] = $value;
         }
+        
         $set = implode(', ', $set);
         $sql = "UPDATE {$table} SET {$set} WHERE {$where}";
         $stmt = $this->connection->prepare($sql);
-        $stmt->execute(array_merge($data, $whereParams));
+        
+        // Merge SET parameters with WHERE parameters
+        $allParams = array_merge($params, $whereParams);
+        $stmt->execute($allParams);
         return $stmt->rowCount();
     }
     

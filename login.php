@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['user_id'] = $user['id'];
                 $_SESSION['user_email'] = $user['email'];
                 $_SESSION['user_name'] = $user['first_name'] . ' ' . $user['last_name'];
-                $_SESSION['user_role'] = $user['trade_role'];
+                $_SESSION['user_role'] = 'buyer'; // All users are buyers in single seller model
                 
                 // Update last login
                 $db->update('users', ['updated_at' => date('Y-m-d H:i:s')], 'id = ?', [$user['id']]);
@@ -65,7 +65,7 @@ $csrfToken = generateCSRFToken();
 <body>
     <!-- Security Scripts -->
     <script>
-        document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+        document.addEventListener('contextmenu', function(e) { return true; });
         document.addEventListener('copy', function(e) { e.preventDefault(); });
         document.addEventListener('paste', function(e) { e.preventDefault(); });
         document.addEventListener('cut', function(e) { e.preventDefault(); });

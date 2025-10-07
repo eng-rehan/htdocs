@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add More Products - Category Wise</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+        
+        .header p {
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .description {
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+        
+        .description h3 {
+            color: #007bff;
+            margin-top: 0;
+            font-size: 1.3em;
+        }
+        
+        .description p {
+            margin: 10px 0;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .button-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(40, 167, 69, 0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .result.success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        
+        .result.error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #007bff;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .feature {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .feature:hover {
+            border-color: #007bff;
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+        
+        .feature h4 {
+            color: #333;
+            margin: 0 0 10px 0;
+        }
+        
+        .feature p {
+            color: #666;
+            margin: 0;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Add More Products</h1>
+            <p>Category-wise Product Enhancement System</p>
+        </div>
+        
+        <div class="content">
+            <div class="description">
+                <h3>📦 What This Script Does:</h3>
+                <p><strong>Smart Product Addition:</strong> This script will add more products to each category to ensure every category has at least 8 products.</p>
+                <p><strong>Category-Specific Products:</strong> Each category gets relevant, high-quality products with proper descriptions and images.</p>
+                <p><strong>Automatic Detection:</strong> Only adds products to categories that need them (less than 8 products).</p>
+                <p><strong>Unique Products:</strong> All products have unique names, slugs, and descriptions to avoid duplicates.</p>
+            </div>
+            
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">🎯</div>
+                    <h4>Targeted Addition</h4>
+                    <p>Adds exactly the right number of products to reach 8 per category</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">🏷️</div>
+                    <h4>Category Specific</h4>
+                    <p>Each category gets relevant products with proper categorization</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">🖼️</div>
+                    <h4>High-Quality Images</h4>
+                    <p>All products come with beautiful, relevant Unsplash images</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">💰</div>
+                    <h4>Realistic Pricing</h4>
+                    <p>Products have realistic, varied pricing based on category</p>
+                </div>
+            </div>
+            
+            <div class="button-container">
+                <button class="btn" onclick="runScript()">
+                    🚀 Add Products to All Categories
+                </button>
+            </div>
+            
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Adding products to all categories...</p>
+            </div>
+            
+            <div class="result" id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        async function runScript() {
+            const loading = document.getElementById('loading');
+            const result = document.getElementById('result');
+            const button = document.querySelector('.btn');
+            
+            // Show loading
+            loading.style.display = 'block';
+            result.style.display = 'none';
+            button.disabled = true;
+            button.textContent = '⏳ Processing...';
+            
+            try {
+                const response = await fetch('add_more_products.php');
+                const text = await response.text();
+                
+                // Hide loading
+                loading.style.display = 'none';
+                
+                // Show result
+                result.innerHTML = text.replace(/\n/g, '<br>');
+                result.className = 'result success';
+                result.style.display = 'block';
+                
+                button.textContent = '✅ Completed Successfully!';
+                button.style.background = 'linear-gradient(135deg, #28a745, #20c997)';
+                
+            } catch (error) {
+                // Hide loading
+                loading.style.display = 'none';
+                
+                // Show error
+                result.innerHTML = `<h3>❌ Error occurred:</h3><p>${error.message}</p>`;
+                result.className = 'result error';
+                result.style.display = 'block';
+                
+                button.textContent = '❌ Try Again';
+                button.style.background = 'linear-gradient(135deg, #dc3545, #c82333)';
+                button.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>

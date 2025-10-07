@@ -77,7 +77,7 @@ $csrfToken = generateCSRFToken();
 <body>
     <!-- Security Scripts -->
     <script>
-        document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+        document.addEventListener('contextmenu', function(e) { return true; });
         document.addEventListener('copy', function(e) { e.preventDefault(); });
         document.addEventListener('paste', function(e) { e.preventDefault(); });
         document.addEventListener('cut', function(e) { e.preventDefault(); });
@@ -207,8 +207,13 @@ $csrfToken = generateCSRFToken();
                 <div class="product-images">
                     <div class="main-image">
                         <?php if (!empty($images)): ?>
-                            <img id="mainImage" src="uploads/<?php echo htmlspecialchars($images[0]['image_path']); ?>" 
-                                 alt="<?php echo htmlspecialchars($product['title']); ?>">
+                            <?php if (strpos($images[0]['image_path'], 'http') === 0): ?>
+                                <img id="mainImage" src="<?php echo htmlspecialchars($images[0]['image_path']); ?>" 
+                                     alt="<?php echo htmlspecialchars($product['title']); ?>">
+                            <?php else: ?>
+                                <img id="mainImage" src="uploads/<?php echo htmlspecialchars($images[0]['image_path']); ?>" 
+                                     alt="<?php echo htmlspecialchars($product['title']); ?>">
+                            <?php endif; ?>
                         <?php else: ?>
                             <img id="mainImage" src="assets/images/placeholder.jpg" 
                                  alt="<?php echo htmlspecialchars($product['title']); ?>">
@@ -221,10 +226,17 @@ $csrfToken = generateCSRFToken();
                     <?php if (count($images) > 1): ?>
                         <div class="thumbnail-images">
                             <?php foreach ($images as $index => $image): ?>
-                                <img src="uploads/<?php echo htmlspecialchars($image['image_path']); ?>" 
-                                     alt="<?php echo htmlspecialchars($image['alt_text'] ?: $product['title']); ?>"
-                                     class="thumbnail <?php echo $index === 0 ? 'active' : ''; ?>"
-                                     onclick="changeMainImage(this)">
+                                <?php if (strpos($image['image_path'], 'http') === 0): ?>
+                                    <img src="<?php echo htmlspecialchars($image['image_path']); ?>" 
+                                         alt="<?php echo htmlspecialchars($image['alt_text'] ?: $product['title']); ?>"
+                                         class="thumbnail <?php echo $index === 0 ? 'active' : ''; ?>"
+                                         onclick="changeMainImage(this)">
+                                <?php else: ?>
+                                    <img src="uploads/<?php echo htmlspecialchars($image['image_path']); ?>" 
+                                         alt="<?php echo htmlspecialchars($image['alt_text'] ?: $product['title']); ?>"
+                                         class="thumbnail <?php echo $index === 0 ? 'active' : ''; ?>"
+                                         onclick="changeMainImage(this)">
+                                <?php endif; ?>
                             <?php endforeach; ?>
                         </div>
                     <?php endif; ?>
@@ -413,8 +425,13 @@ $csrfToken = generateCSRFToken();
                             <div class="product-card" onclick="viewProduct(<?php echo $related['id']; ?>)">
                                 <div class="product-image">
                                     <?php if ($related['primary_image']): ?>
-                                        <img src="uploads/<?php echo htmlspecialchars($related['primary_image']); ?>" 
-                                             alt="<?php echo htmlspecialchars($related['title']); ?>">
+                                        <?php if (strpos($related['primary_image'], 'http') === 0): ?>
+                                            <img src="<?php echo htmlspecialchars($related['primary_image']); ?>" 
+                                                 alt="<?php echo htmlspecialchars($related['title']); ?>">
+                                        <?php else: ?>
+                                            <img src="uploads/<?php echo htmlspecialchars($related['primary_image']); ?>" 
+                                                 alt="<?php echo htmlspecialchars($related['title']); ?>">
+                                        <?php endif; ?>
                                     <?php else: ?>
                                         <img src="assets/images/placeholder.jpg" 
                                              alt="<?php echo htmlspecialchars($related['title']); ?>">

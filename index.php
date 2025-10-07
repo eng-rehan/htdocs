@@ -33,7 +33,30 @@ $csrfToken = generateCSRFToken();
 <body>
     <!-- Security Scripts -->
     <script>
-        document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+        // Force enable right-click - completely remove all blocks
+        document.addEventListener('contextmenu', function(e) {
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            return true;
+        }, true);
+
+        // Override any existing blocks
+        document.oncontextmenu = null;
+        document.body.oncontextmenu = null;
+        
+        // Force enable
+        document.oncontextmenu = function() {
+            return true;
+        };
+
+        // Additional override for stubborn blocks
+        window.addEventListener('load', function() {
+            document.oncontextmenu = function() { return true; };
+            document.body.oncontextmenu = function() { return true; };
+            document.documentElement.oncontextmenu = function() { return true; };
+        });
+
+        // Keep other security features
         document.addEventListener('copy', function(e) { e.preventDefault(); });
         document.addEventListener('paste', function(e) { e.preventDefault(); });
         document.addEventListener('cut', function(e) { e.preventDefault(); });
@@ -128,45 +151,149 @@ $csrfToken = generateCSRFToken();
     <!-- Quick Categories (Flipkart Style) -->
     <section class="quick-categories">
         <div class="categories-container">
-            <div class="category-item">
-                <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Electronics">
+            <div class="category-item" data-category="electronics">
+                <div class="category-image">
+                    <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Electronics">
+                    <div class="category-overlay">
+                        <i class="fas fa-mobile-alt"></i>
+                </div>
+                </div>
                 <span>Electronics</span>
+            </div>
+            <div class="category-item" data-category="fashion">
+                <div class="category-image">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Fashion">
+                    <div class="category-overlay">
+                        <i class="fas fa-tshirt"></i>
+            </div>
                 </div>
-            <div class="category-item">
-                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Fashion">
                 <span>Fashion</span>
+            </div>
+            <div class="category-item" data-category="home-garden">
+                <div class="category-image">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Home">
+                    <div class="category-overlay">
+                        <i class="fas fa-home"></i>
+                    </div>
                 </div>
-            <div class="category-item">
-                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Home">
-                <span>Home</span>
+                <span>Home & Garden</span>
             </div>
-            <div class="category-item">
-                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Sports">
-                <span>Sports</span>
-            </div>
-            <div class="category-item">
-                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Automotive">
+            <div class="category-item" data-category="automotive">
+                <div class="category-image">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Automotive">
+                    <div class="category-overlay">
+                        <i class="fas fa-car"></i>
+                    </div>
+                </div>
                 <span>Automotive</span>
             </div>
-            <div class="category-item">
-                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Books">
-                <span>Books</span>
+            <div class="category-item" data-category="sports--fitness">
+                <div class="category-image">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Sports">
+                    <div class="category-overlay">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                </div>
+                <span>Sports & Fitness</span>
             </div>
-            <div class="category-item">
-                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Beauty">
-                <span>Beauty</span>
+            <div class="category-item" data-category="books--media">
+                <div class="category-image">
+                    <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Books">
+                    <div class="category-overlay">
+                        <i class="fas fa-book"></i>
+                    </div>
+                </div>
+                <span>Books & Media</span>
             </div>
-            <div class="category-item">
-                <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Toys">
-                <span>Toys</span>
+            <div class="category-item" data-category="beauty--care">
+                <div class="category-image">
+                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Beauty">
+                    <div class="category-overlay">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                </div>
+                <span>Beauty & Care</span>
             </div>
-            <div class="category-item">
-                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Grocery">
+            <div class="category-item" data-category="toys">
+                <div class="category-image">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Toys">
+                    <div class="category-overlay">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                </div>
+                <span>Toys & Games</span>
+            </div>
+            <div class="category-item" data-category="grocery">
+                <div class="category-image">
+                    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Grocery">
+                    <div class="category-overlay">
+                        <i class="fas fa-shopping-basket"></i>
+                    </div>
+                </div>
                 <span>Grocery</span>
             </div>
-            <div class="category-item">
-                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="More">
-                <span>More</span>
+            <div class="category-item" data-category="health">
+                <div class="category-image">
+                    <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Health">
+                    <div class="category-overlay">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                </div>
+                <span>Health & Wellness</span>
+            </div>
+            <div class="category-item" data-category="office">
+                <div class="category-image">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Office">
+                    <div class="category-overlay">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                </div>
+                <span>Office Supplies</span>
+            </div>
+            <div class="category-item" data-category="jewelry">
+                <div class="category-image">
+                    <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Jewelry">
+                    <div class="category-overlay">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                </div>
+                <span>Jewelry & Watches</span>
+            </div>
+            <div class="category-item" data-category="pet">
+                <div class="category-image">
+                    <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Pet">
+                    <div class="category-overlay">
+                        <i class="fas fa-paw"></i>
+                    </div>
+                </div>
+                <span>Pet Supplies</span>
+            </div>
+            <div class="category-item" data-category="baby">
+                <div class="category-image">
+                    <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Baby">
+                    <div class="category-overlay">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                </div>
+                <span>Baby & Kids</span>
+            </div>
+            <div class="category-item" data-category="industrial">
+                <div class="category-image">
+                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Industrial">
+                    <div class="category-overlay">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                </div>
+                <span>Industrial</span>
+            </div>
+            <div class="category-item" data-category="more">
+                <div class="category-image">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="More">
+                    <div class="category-overlay">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </div>
+                </div>
+                <span>More Categories</span>
             </div>
         </div>
     </section>
@@ -349,21 +476,77 @@ $csrfToken = generateCSRFToken();
                 </div>
                 <div class="hero-right">
                     <div class="hero-image">
-                        <div class="floating-card card-1">
+                        <div class="floating-card card-1" data-category="electronics" onclick="navigateToCategory('electronics')">
                             <i class="fas fa-mobile-alt"></i>
                             <span>Electronics</span>
+                            <div class="card-categories">
+                                <span class="mini-cat">📱 Phones</span>
+                                <span class="mini-cat">💻 Laptops</span>
+                                <span class="mini-cat">🎧 Audio</span>
+                            </div>
                         </div>
-                        <div class="floating-card card-2">
+                        <div class="floating-card card-2" data-category="fashion" onclick="navigateToCategory('fashion')">
                             <i class="fas fa-tshirt"></i>
                             <span>Fashion</span>
+                            <div class="card-categories">
+                                <span class="mini-cat">👕 Clothing</span>
+                                <span class="mini-cat">👟 Shoes</span>
+                                <span class="mini-cat">💍 Accessories</span>
+                            </div>
                         </div>
-                        <div class="floating-card card-3">
+                        <div class="floating-card card-3" data-category="home-garden" onclick="navigateToCategory('home-garden')">
                             <i class="fas fa-home"></i>
                             <span>Home & Garden</span>
+                            <div class="card-categories">
+                                <span class="mini-cat">🏠 Furniture</span>
+                                <span class="mini-cat">🌱 Garden</span>
+                                <span class="mini-cat">🛏️ Bedding</span>
+                            </div>
                         </div>
-                        <div class="floating-card card-4">
+                        <div class="floating-card card-4" data-category="automotive" onclick="navigateToCategory('automotive')">
                             <i class="fas fa-car"></i>
                             <span>Automotive</span>
+                            <div class="card-categories">
+                                <span class="mini-cat">🚗 Cars</span>
+                                <span class="mini-cat">🛠️ Parts</span>
+                                <span class="mini-cat">⛽ Accessories</span>
+                            </div>
+                        </div>
+                        <div class="floating-card card-5" data-category="sports--fitness" onclick="navigateToCategory('sports--fitness')">
+                            <i class="fas fa-futbol"></i>
+                            <span>Sports & Fitness</span>
+                            <div class="card-categories">
+                                <span class="mini-cat">⚽ Sports</span>
+                                <span class="mini-cat">💪 Fitness</span>
+                                <span class="mini-cat">🏃 Outdoor</span>
+                            </div>
+                        </div>
+                        <div class="floating-card card-6" data-category="beauty--care" onclick="navigateToCategory('beauty--care')">
+                            <i class="fas fa-palette"></i>
+                            <span>Beauty & Care</span>
+                            <div class="card-categories">
+                                <span class="mini-cat">💄 Makeup</span>
+                                <span class="mini-cat">🧴 Skincare</span>
+                                <span class="mini-cat">💅 Beauty</span>
+                            </div>
+                        </div>
+                        <div class="floating-card card-7" data-category="books--media" onclick="navigateToCategory('books--media')">
+                            <i class="fas fa-book"></i>
+                            <span>Books & Media</span>
+                            <div class="card-categories">
+                                <span class="mini-cat">📚 Books</span>
+                                <span class="mini-cat">🎵 Music</span>
+                                <span class="mini-cat">🎬 Movies</span>
+                            </div>
+                        </div>
+                        <div class="floating-card card-8" data-category="grocery" onclick="navigateToCategory('grocery')">
+                            <i class="fas fa-shopping-basket"></i>
+                            <span>Grocery</span>
+                            <div class="card-categories">
+                                <span class="mini-cat">🥗 Food</span>
+                                <span class="mini-cat">🥤 Beverages</span>
+                                <span class="mini-cat">🧴 Household</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -389,7 +572,6 @@ $csrfToken = generateCSRFToken();
                                             <img src="assets/images/placeholder.jpg" 
                                                  alt="<?php echo htmlspecialchars($product['title']); ?>">
                                         <?php endif; ?>
-                        <div class="product-badge">Featured</div>
                         <div class="product-overlay">
                             <button class="btn-icon" title="Add to Wishlist">
                                 <i class="fas fa-heart"></i>
@@ -414,6 +596,16 @@ $csrfToken = generateCSRFToken();
                                 <i class="fas fa-star"></i>
                                             </div>
                             <span class="rating-text">(4.5)</span>
+                                        </div>
+                                        <div class="product-actions">
+                                            <button class="btn-add-cart" onclick="addToCart(<?php echo $product['id']; ?>)">
+                                                <i class="fas fa-shopping-cart"></i>
+                                                Add to Cart
+                                            </button>
+                                            <button class="btn-buy-now" onclick="buyNow(<?php echo $product['id']; ?>)">
+                                                <i class="fas fa-bolt"></i>
+                                                Buy Now
+                                            </button>
                                         </div>
                                     </div>
                                 </div>
@@ -912,6 +1104,149 @@ $csrfToken = generateCSRFToken();
             window.location.href = 'product.php?id=' + productId;
         }
 
+        // Navigate to category function
+        function navigateToCategory(category) {
+            // Add click animation
+            const clickedCard = document.querySelector(`[data-category="${category}"]`);
+            clickedCard.style.transform = 'scale(0.95)';
+            clickedCard.style.transition = 'transform 0.1s ease';
+            
+            setTimeout(() => {
+                clickedCard.style.transform = '';
+                clickedCard.style.transition = 'all 0.3s ease';
+                
+                // Navigate to shop page with category filter
+                window.location.href = `shop.php?category=${category}`;
+            }, 100);
+        }
+
+        // Add to Cart function
+        function addToCart(productId) {
+            // Add loading animation
+            const button = event.target.closest('.btn-add-cart');
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Adding...';
+            button.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                button.innerHTML = '<i class="fas fa-check"></i> Added!';
+                button.style.background = 'linear-gradient(135deg, #28a745, #20c997)';
+                
+                // Show success message
+                showNotification('Product added to cart successfully!', 'success');
+                
+                // Reset button after 2 seconds
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.disabled = false;
+                    button.style.background = '';
+                }, 2000);
+            }, 1000);
+        }
+
+        // Buy Now function
+        function buyNow(productId) {
+            // Add loading animation
+            const button = event.target.closest('.btn-buy-now');
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            button.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                button.innerHTML = '<i class="fas fa-check"></i> Redirecting...';
+                button.style.background = 'linear-gradient(135deg, #007bff, #0056b3)';
+                
+                // Show success message
+                showNotification('Redirecting to checkout...', 'info');
+                
+                // Redirect to checkout page (you can customize this)
+                setTimeout(() => {
+                    window.location.href = 'checkout.php?product_id=' + productId;
+                }, 1500);
+            }, 1000);
+        }
+
+        // Show notification function
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            // Add notification styles
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? '#28a745' : '#007bff'};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                z-index: 10000;
+                animation: slideInRight 0.3s ease;
+                max-width: 300px;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Category click functionality with advanced animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const categoryItems = document.querySelectorAll('.category-item');
+            
+            categoryItems.forEach(function(item, index) {
+                // Add staggered animation delay
+                item.style.animationDelay = (index * 0.1) + 's';
+                
+                // Add click functionality
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Add click animation
+                    this.style.transform = 'scale(0.95)';
+                    this.style.transition = 'transform 0.1s ease';
+                    
+                    setTimeout(() => {
+                        this.style.transform = '';
+                        this.style.transition = 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                        
+                        // Navigate to shop page with category filter
+                        const category = this.getAttribute('data-category');
+                        if (category) {
+                            window.location.href = 'shop.php?category=' + category;
+            } else {
+                            window.location.href = 'shop.php';
+                        }
+                    }, 100);
+                });
+                
+                // Add hover sound effect simulation (visual feedback)
+                item.addEventListener('mouseenter', function() {
+                    this.style.transition = 'all 0.3s ease';
+                });
+                
+                // Add pulse animation on page load
+                setTimeout(() => {
+                    item.style.animation = 'slideInUp 0.6s ease-out forwards, pulse 2s ease-in-out infinite 1s';
+                }, index * 100);
+            });
+        });
+
         // Ensure Shop Now buttons work properly
         document.addEventListener('DOMContentLoaded', function() {
             const shopNowButtons = document.querySelectorAll('.slide-btn');
@@ -1179,54 +1514,189 @@ $csrfToken = generateCSRFToken();
             position: relative;
             width: 100%;
             height: 100%;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 12px;
+            padding: 15px;
+            box-sizing: border-box;
+            align-items: start;
         }
 
         .floating-card {
-            position: absolute;
-            background: white;
-            padding: 20px;
-            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 10px;
+            border-radius: 15px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.2);
             display: flex;
+            flex-direction: column;
             align-items: center;
-            gap: 12px;
-            font-weight: 600;
-            color: #333;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
             animation: float 3s ease-in-out infinite;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 100%;
+            height: auto;
+            min-height: 160px;
+            max-height: 180px;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .floating-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            background: rgba(255, 255, 255, 1);
         }
 
         .card-1 {
-            top: 10%;
-            left: 10%;
             animation-delay: 0s;
         }
 
         .card-2 {
-            top: 20%;
-            right: 20%;
-            animation-delay: 0.5s;
+            animation-delay: 0.3s;
         }
 
         .card-3 {
-            bottom: 30%;
-            left: 20%;
-            animation-delay: 1s;
+            animation-delay: 0.6s;
         }
 
         .card-4 {
-            bottom: 10%;
-            right: 10%;
+            animation-delay: 0.9s;
+        }
+
+        .card-5 {
+            animation-delay: 1.2s;
+        }
+
+        .card-6 {
             animation-delay: 1.5s;
         }
 
+        .card-7 {
+            animation-delay: 1.8s;
+        }
+
+        .card-8 {
+            animation-delay: 2.1s;
+        }
+
         .floating-card i {
-            font-size: 24px;
+            font-size: 20px;
             color: #ff6600;
+            margin-bottom: 6px;
+        }
+
+        .floating-card span {
+            font-size: 12px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .card-categories {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-top: 6px;
+            width: 100%;
+        }
+
+        .mini-cat {
+            font-size: 9px;
+            color: #666;
+            font-weight: 500;
+            padding: 2px 4px;
+            background: rgba(255, 102, 0, 0.1);
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-align: center;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .floating-card:hover .mini-cat {
+            background: rgba(255, 102, 0, 0.2);
+            color: #ff6600;
+            transform: scale(1.05);
         }
 
         @keyframes float {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-20px); }
+        }
+
+        /* Responsive Design for Hero Cards */
+        @media (max-width: 768px) {
+            .hero-image {
+                grid-template-columns: repeat(3, 1fr);
+                grid-template-rows: repeat(3, 1fr);
+                gap: 8px;
+                padding: 12px;
+            }
+
+            .floating-card {
+                min-height: 140px;
+                max-height: 160px;
+                padding: 8px;
+            }
+
+            .floating-card i {
+                font-size: 18px;
+                margin-bottom: 4px;
+            }
+
+            .floating-card span {
+                font-size: 11px;
+                margin-bottom: 6px;
+            }
+
+            .card-categories {
+                gap: 2px;
+                margin-top: 4px;
+            }
+
+            .mini-cat {
+                font-size: 8px;
+                padding: 1px 3px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-image {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(4, 1fr);
+                gap: 6px;
+                padding: 8px;
+            }
+
+            .floating-card {
+                min-height: 120px;
+                max-height: 140px;
+                padding: 6px;
+            }
+
+            .floating-card i {
+                font-size: 16px;
+                margin-bottom: 3px;
+            }
+
+            .floating-card span {
+                font-size: 10px;
+                margin-bottom: 4px;
+            }
+
+            .mini-cat {
+                font-size: 7px;
+                padding: 1px 2px;
+            }
         }
 
         /* Sections */
@@ -1382,16 +1852,58 @@ $csrfToken = generateCSRFToken();
             transform: scale(1.1);
         }
 
-        .product-badge {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            background: #ff6600;
-            color: white;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
+        /* Product badge removed - no longer needed */
+
+        /* Product Action Buttons */
+        .product-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-add-cart, .btn-buy-now {
+            flex: 1;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 25px;
+            font-size: 13px;
             font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-width: 120px;
+        }
+
+        .btn-add-cart {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        .btn-add-cart:hover {
+            background: linear-gradient(135deg, #218838, #1ea085);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+        }
+
+        .btn-buy-now {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+        }
+
+        .btn-buy-now:hover {
+            background: linear-gradient(135deg, #0056b3, #004085);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
+        }
+
+        .btn-add-cart i, .btn-buy-now i {
+            font-size: 12px;
         }
 
         .product-overlay {
@@ -1743,55 +2255,293 @@ $csrfToken = generateCSRFToken();
             background: rgba(255, 255, 255, 0.8);
         }
 
-        /* Quick Categories (Flipkart Style) */
+        /* Quick Categories with Advanced Animations */
         .quick-categories {
-            background: white;
-            padding: 20px 0;
-            border-bottom: 1px solid #e0e0e0;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            padding: 30px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quick-categories::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.1) 100%);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
         }
 
         .categories-container {
-            display: flex;
-            justify-content: space-around;
-            max-width: 1200px;
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 15px;
+            max-width: 1400px;
             margin: 0 auto;
             padding: 0 20px;
-            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
         }
 
         .category-item {
             display: flex;
             flex-direction: column;
             align-items: center;
-            text-decoration: none;
-            color: #333;
-            padding: 10px;
-            transition: all 0.3s ease;
-            min-width: 80px;
+            text-align: center;
+            padding: 20px 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            min-width: 100px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            animation: slideInUp 0.6s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .category-item:nth-child(1) { animation-delay: 0.1s; }
+        .category-item:nth-child(2) { animation-delay: 0.2s; }
+        .category-item:nth-child(3) { animation-delay: 0.3s; }
+        .category-item:nth-child(4) { animation-delay: 0.4s; }
+        .category-item:nth-child(5) { animation-delay: 0.5s; }
+        .category-item:nth-child(6) { animation-delay: 0.6s; }
+        .category-item:nth-child(7) { animation-delay: 0.7s; }
+        .category-item:nth-child(8) { animation-delay: 0.8s; }
+        .category-item:nth-child(9) { animation-delay: 0.9s; }
+        .category-item:nth-child(10) { animation-delay: 1.0s; }
+        .category-item:nth-child(11) { animation-delay: 1.1s; }
+        .category-item:nth-child(12) { animation-delay: 1.2s; }
+        .category-item:nth-child(13) { animation-delay: 1.3s; }
+        .category-item:nth-child(14) { animation-delay: 1.4s; }
+        .category-item:nth-child(15) { animation-delay: 1.5s; }
+        .category-item:nth-child(16) { animation-delay: 1.6s; }
+
+        @keyframes slideInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            }
+            50% {
+                transform: scale(1.02);
+                box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            }
+        }
+
+        .category-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .category-item:hover::before {
+            left: 100%;
         }
 
         .category-item:hover {
-            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 1);
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
         }
 
-        .category-item img {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
+        .category-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .category-image img {
+            width: 100%;
+            height: 100%;
             object-fit: cover;
-            margin-bottom: 8px;
-            border: 2px solid #f0f0f0;
+            transition: all 0.3s ease;
+        }
+
+        .category-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.8), rgba(255, 167, 38, 0.8));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+            border-radius: 20px;
+        }
+
+        .category-overlay i {
+            font-size: 28px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .category-item:hover .category-image {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .category-item:hover .category-image img {
+            transform: scale(1.1);
+        }
+
+        .category-item:hover .category-overlay {
+            opacity: 1;
+        }
+
+        .category-item:hover .category-overlay i {
+            transform: scale(1.2) rotate(360deg);
         }
 
         .category-item span {
-            font-size: 0.85rem;
-            font-weight: 500;
-            text-align: center;
+            font-size: 13px;
             color: #333;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .category-item:hover span {
+            color: #ff6b6b;
+            transform: translateY(-2px);
         }
 
         .category-item:hover span {
             color: #7378D9;
+        }
+
+        /* Additional Image Effects */
+        .category-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+            z-index: 1;
+        }
+
+        .category-item:hover .category-image::before {
+            transform: translateX(100%);
+        }
+
+        /* Glow effect on hover */
+        .category-item:hover .category-image {
+            box-shadow: 0 0 20px rgba(255, 107, 107, 0.4), 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Responsive Design for Categories */
+        @media (max-width: 1200px) {
+            .categories-container {
+                grid-template-columns: repeat(6, 1fr);
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .categories-container {
+                grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            }
+            
+            .category-item {
+                padding: 15px 10px;
+                min-width: 80px;
+            }
+            
+            .category-image {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .category-overlay i {
+                font-size: 20px;
+            }
+            
+            .category-item span {
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .categories-container {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 8px;
+            }
+            
+            .quick-categories {
+                padding: 20px 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .categories-container {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 6px;
+                padding: 0 10px;
+            }
+            
+            .category-item {
+                padding: 12px 8px;
+                min-width: 70px;
+            }
+            
+            .category-image {
+                width: 50px;
+                height: 50px;
+                margin-bottom: 8px;
+            }
+            
+            .category-overlay i {
+                font-size: 18px;
+            }
+            
+            .category-item span {
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .categories-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            
+            .category-item {
+                padding: 15px 10px;
+            }
         }
 
         /* Flipkart Style Text Content */
@@ -2408,6 +3158,430 @@ $csrfToken = generateCSRFToken();
             .footer-link {
                 font-size: 0.85rem !important;
                 padding: 3px 6px !important;
+            }
+        }
+
+        /* Enhanced Mobile Responsive Styles */
+        @media (max-width: 768px) {
+            /* Header Mobile */
+            .header-top {
+                padding: 8px 15px;
+                font-size: 12px;
+                text-align: center;
+            }
+            
+            .header-main {
+                padding: 15px;
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .logo {
+                justify-self: center;
+                margin-bottom: 15px;
+            }
+            
+            .logo h1 {
+                font-size: 24px;
+            }
+            
+            .search-container {
+                width: 100%;
+                margin: 0;
+            }
+            
+            .search-input {
+                font-size: 14px;
+                padding: 12px 15px;
+            }
+            
+            .search-button {
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+            
+            .header-actions {
+                justify-self: center;
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+            
+            .btn-primary, .btn-outline {
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+            
+            /* Quick Categories Mobile */
+            .quick-categories {
+                padding: 20px 15px;
+            }
+            
+            .categories-container {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 10px;
+            }
+            
+            .category-item {
+                padding: 15px 8px;
+            }
+            
+            .category-image {
+                width: 60px;
+                height: 60px;
+                margin-bottom: 8px;
+            }
+            
+            .category-overlay i {
+                font-size: 20px;
+            }
+            
+            .category-item span {
+                font-size: 11px;
+            }
+            
+            /* Image Slider Mobile */
+            .image-slider {
+                height: 200px;
+                margin: 15px 0;
+            }
+            
+            .slide-content {
+                padding: 20px;
+            }
+            
+            .slide-content h2 {
+                font-size: 18px;
+                margin-bottom: 8px;
+            }
+            
+            .slide-content p {
+                font-size: 14px;
+                margin-bottom: 15px;
+            }
+            
+            .slide-btn {
+                padding: 8px 16px;
+                font-size: 12px;
+                min-width: 120px;
+                height: 35px;
+            }
+            
+            .slider-nav {
+                bottom: 10px;
+            }
+            
+            .slider-nav button {
+                width: 30px;
+                height: 30px;
+                font-size: 12px;
+            }
+            
+            /* Hero Section Mobile */
+            .hero {
+                padding: 20px 15px;
+                text-align: center;
+            }
+            
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .hero-left {
+                padding: 20px;
+                order: 2;
+            }
+            
+            .hero-title {
+                font-size: 28px;
+                margin-bottom: 15px;
+            }
+            
+            .hero-subtitle {
+                font-size: 16px;
+                padding: 15px;
+                margin-bottom: 20px;
+            }
+            
+            .hero-stats {
+                padding: 15px;
+                gap: 15px;
+            }
+            
+            .hero-buttons {
+                padding: 15px;
+                gap: 10px;
+            }
+            
+            .btn-primary, .btn-outline {
+                min-width: 140px;
+                height: 40px;
+                font-size: 14px;
+            }
+            
+            .hero-image {
+                order: 1;
+                padding: 15px;
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(4, 1fr);
+            }
+            
+            .floating-card {
+                padding: 8px;
+                min-height: 120px;
+                max-height: 140px;
+            }
+            
+            .floating-card i {
+                font-size: 16px;
+                margin-bottom: 4px;
+            }
+            
+            .floating-card span {
+                font-size: 10px;
+                margin-bottom: 6px;
+            }
+            
+            .card-categories {
+                gap: 2px;
+                margin-top: 4px;
+            }
+            
+            .mini-cat {
+                font-size: 8px;
+                padding: 1px 3px;
+            }
+            
+            /* Flipkart Text Content Mobile */
+            .flipkart-text-content {
+                padding: 20px 15px;
+            }
+            
+            .text-content-container {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .text-block {
+                padding: 15px;
+            }
+            
+            .text-block h3 {
+                font-size: 16px;
+                margin-bottom: 8px;
+            }
+            
+            .text-block p {
+                font-size: 13px;
+                line-height: 1.4;
+            }
+            
+            /* Flipkart Footer Content Mobile */
+            .flipkart-footer-content {
+                padding: 20px 15px;
+            }
+            
+            .footer-content-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            
+            .footer-section h3 {
+                font-size: 14px;
+                margin-bottom: 10px;
+            }
+            
+            .footer-link {
+                font-size: 12px;
+                padding: 2px 0;
+            }
+
+            /* Product Actions Mobile */
+            .product-actions {
+                gap: 8px;
+                margin-top: 12px;
+            }
+
+            .btn-add-cart, .btn-buy-now {
+                padding: 8px 12px;
+                font-size: 12px;
+                min-width: 100px;
+            }
+
+            .btn-add-cart i, .btn-buy-now i {
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            /* Extra Small Mobile */
+            .header-main {
+                padding: 10px;
+            }
+            
+            .logo h1 {
+                font-size: 20px;
+            }
+            
+            .search-input {
+                font-size: 13px;
+                padding: 10px 12px;
+            }
+            
+            .search-button {
+                padding: 10px 15px;
+                font-size: 13px;
+            }
+            
+            .btn-primary, .btn-outline {
+                padding: 8px 12px;
+                font-size: 13px;
+            }
+            
+            /* Categories Extra Small */
+            .categories-container {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+            }
+            
+            .category-item {
+                padding: 12px 6px;
+            }
+            
+            .category-image {
+                width: 50px;
+                height: 50px;
+                margin-bottom: 6px;
+            }
+            
+            .category-overlay i {
+                font-size: 18px;
+            }
+            
+            .category-item span {
+                font-size: 10px;
+            }
+            
+            /* Slider Extra Small */
+            .image-slider {
+                height: 180px;
+            }
+            
+            .slide-content {
+                padding: 15px;
+            }
+            
+            .slide-content h2 {
+                font-size: 16px;
+            }
+            
+            .slide-content p {
+                font-size: 12px;
+            }
+            
+            .slide-btn {
+                padding: 6px 12px;
+                font-size: 11px;
+                min-width: 100px;
+                height: 30px;
+            }
+            
+            /* Hero Extra Small */
+            .hero {
+                padding: 15px 10px;
+            }
+            
+            .hero-title {
+                font-size: 24px;
+            }
+            
+            .hero-subtitle {
+                font-size: 14px;
+                padding: 12px;
+            }
+            
+            .hero-stats {
+                padding: 12px;
+                gap: 10px;
+            }
+            
+            .stat-number {
+                font-size: 18px;
+            }
+            
+            .stat-label {
+                font-size: 11px;
+            }
+            
+            .hero-buttons {
+                padding: 12px;
+                gap: 8px;
+            }
+            
+            .btn-primary, .btn-outline {
+                min-width: 120px;
+                height: 35px;
+                font-size: 13px;
+            }
+            
+            /* Floating Cards Extra Small */
+            .hero-image {
+                padding: 10px;
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(4, 1fr);
+            }
+            
+            .floating-card {
+                padding: 6px;
+                min-height: 100px;
+                max-height: 120px;
+            }
+            
+            .floating-card i {
+                font-size: 14px;
+                margin-bottom: 3px;
+            }
+            
+            .floating-card span {
+                font-size: 9px;
+                margin-bottom: 4px;
+            }
+            
+            .mini-cat {
+                font-size: 7px;
+                padding: 1px 2px;
+            }
+            
+            /* Footer Extra Small */
+            .footer-content-container {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .footer-section h3 {
+                font-size: 13px;
+            }
+            
+            .footer-link {
+                font-size: 11px;
+            }
+
+            /* Product Actions Extra Small Mobile */
+            .product-actions {
+                flex-direction: column;
+                gap: 6px;
+                margin-top: 10px;
+            }
+
+            .btn-add-cart, .btn-buy-now {
+                padding: 10px 15px;
+                font-size: 13px;
+                min-width: auto;
+                width: 100%;
+            }
+
+            .btn-add-cart i, .btn-buy-now i {
+                font-size: 12px;
             }
         }
     </style>

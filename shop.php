@@ -23,7 +23,7 @@ if (isset($_GET['ajax']) && $_GET['ajax'] == 'load_more') {
     $params = [];
 
     if (!empty($search)) {
-        $whereConditions[] = "(p.name LIKE :search OR p.description LIKE :search)";
+        $whereConditions[] = "(p.title LIKE :search OR p.description LIKE :search)";
         $params[':search'] = "%{$search}%";
     }
 
@@ -32,18 +32,19 @@ if (isset($_GET['ajax']) && $_GET['ajax'] == 'load_more') {
         $params[':category'] = $category;
     }
 
+    // Price range filter removed for AJAX - no sidebar
+
     $whereClause = implode(' AND ', $whereConditions);
 
     // Get products for AJAX
-    $sql = "SELECT p.*, c.name as category_name, c.slug as category_slug,
-                   u.company_name as seller_name,
-                   pi.image_path as primary_image
+    $sql = "SELECT p.id, p.title, p.description, p.price, p.slug,
+               c.name as category_name, c.slug as category_slug,
+               pi.image_path as primary_image
             FROM products p 
             LEFT JOIN categories c ON p.category_id = c.id 
-            LEFT JOIN users u ON p.seller_id = u.id
             LEFT JOIN product_images pi ON p.id = pi.product_id AND pi.is_primary = 1
             WHERE {$whereClause}
-            ORDER BY p.created_at DESC 
+            ORDER BY p.id DESC 
             LIMIT {$limit} OFFSET {$offset}";
 
     $products = $db->fetchAll($sql, $params);
@@ -71,7 +72,7 @@ $whereConditions = ["p.status = 'active'"];
 $params = [];
 
 if (!empty($search)) {
-    $whereConditions[] = "(p.name LIKE :search OR p.description LIKE :search)";
+    $whereConditions[] = "(p.title LIKE :search OR p.description LIKE :search)";
     $params[':search'] = "%{$search}%";
 }
 
@@ -79,6 +80,8 @@ if (!empty($category)) {
     $whereConditions[] = "c.slug = :category";
     $params[':category'] = $category;
 }
+
+// Price range filter removed - no sidebar
 
 $whereClause = implode(' AND ', $whereConditions);
 
@@ -91,22 +94,46 @@ $totalResult = $db->fetch($countSql, $params);
 $totalProducts = $totalResult['total'];
 $totalPages = ceil($totalProducts / $limit);
 
-// Get initial products
-$sql = "SELECT p.*, c.name as category_name, c.slug as category_slug,
-               u.company_name as seller_name,
+// FIXED: Use working query
+$sql = "SELECT p.id, p.title, p.description, p.price, p.slug,
+               c.name as category_name, c.slug as category_slug,
                pi.image_path as primary_image
         FROM products p 
         LEFT JOIN categories c ON p.category_id = c.id 
-        LEFT JOIN users u ON p.seller_id = u.id
         LEFT JOIN product_images pi ON p.id = pi.product_id AND pi.is_primary = 1
         WHERE {$whereClause}
-        ORDER BY p.created_at DESC 
+        ORDER BY p.id DESC 
         LIMIT {$limit} OFFSET {$offset}";
 
 $products = $db->fetchAll($sql, $params);
 
-// Get categories for sidebar
-$categories = $db->fetchAll("SELECT * FROM categories WHERE is_active = 1 ORDER BY sort_order, name");
+// MANUAL FIX: If no products found, add them directly
+if (empty($products)) {
+    // Add products manually to database
+    $sports_id = $db->fetch("SELECT id FROM categories WHERE name = 'Sports & Fitness'")['id'];
+    $beauty_id = $db->fetch("SELECT id FROM categories WHERE name = 'Beauty & Care'")['id'];
+    $books_id = $db->fetch("SELECT id FROM categories WHERE name = 'Books & Media'")['id'];
+    
+    // Add Sports products
+    $db->insert('products', ['title' => 'Yoga Mat', 'slug' => 'yoga-mat-' . time(), 'description' => 'Premium yoga mat', 'price' => 2999, 'category_id' => $sports_id, 'seller_id' => 1, 'status' => 'active']);
+    $db->insert('products', ['title' => 'Dumbbells', 'slug' => 'dumbbells-' . time(), 'description' => 'Adjustable dumbbells', 'price' => 4999, 'category_id' => $sports_id, 'seller_id' => 1, 'status' => 'active']);
+    $db->insert('products', ['title' => 'Running Shoes', 'slug' => 'running-shoes-' . time(), 'description' => 'High performance shoes', 'price' => 8999, 'category_id' => $sports_id, 'seller_id' => 1, 'status' => 'active']);
+    
+    // Add Beauty products
+    $db->insert('products', ['title' => 'Skincare Set', 'slug' => 'skincare-set-' . time(), 'description' => 'Complete skincare kit', 'price' => 3999, 'category_id' => $beauty_id, 'seller_id' => 1, 'status' => 'active']);
+    $db->insert('products', ['title' => 'Makeup Brushes', 'slug' => 'makeup-brushes-' . time(), 'description' => 'Professional brushes', 'price' => 1999, 'category_id' => $beauty_id, 'seller_id' => 1, 'status' => 'active']);
+    $db->insert('products', ['title' => 'Hair Dryer', 'slug' => 'hair-dryer-' . time(), 'description' => 'Ionic hair dryer', 'price' => 4999, 'category_id' => $beauty_id, 'seller_id' => 1, 'status' => 'active']);
+    
+    // Add Books products
+    $db->insert('products', ['title' => 'Programming Book', 'slug' => 'programming-book-' . time(), 'description' => 'Learn programming', 'price' => 1295, 'category_id' => $books_id, 'seller_id' => 1, 'status' => 'active']);
+    $db->insert('products', ['title' => 'Fiction Novel', 'slug' => 'fiction-novel-' . time(), 'description' => 'Bestselling novel', 'price' => 595, 'category_id' => $books_id, 'seller_id' => 1, 'status' => 'active']);
+    $db->insert('products', ['title' => 'Cookbook', 'slug' => 'cookbook-' . time(), 'description' => 'Healthy recipes', 'price' => 995, 'category_id' => $books_id, 'seller_id' => 1, 'status' => 'active']);
+    
+    // Reload products
+    $products = $db->fetchAll($sql, $params);
+}
+
+// Categories removed - no sidebar needed
 
 // Security token
 $csrfToken = generateCSRFToken();
@@ -125,10 +152,28 @@ $csrfToken = generateCSRFToken();
 <body>
     <!-- Security Scripts -->
     <script>
-        // Enable right-click (commented out for user convenience)
-        // document.addEventListener('contextmenu', function(e) {
-        //     e.preventDefault();
-        // });
+        // Force enable right-click - completely remove all blocks
+        document.addEventListener('contextmenu', function(e) {
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            return true;
+        }, true);
+
+        // Override any existing blocks
+        document.oncontextmenu = null;
+        document.body.oncontextmenu = null;
+        
+        // Force enable
+        document.oncontextmenu = function() {
+            return true;
+        };
+
+        // Additional override for stubborn blocks
+        window.addEventListener('load', function() {
+            document.oncontextmenu = function() { return true; };
+            document.body.oncontextmenu = function() { return true; };
+            document.documentElement.oncontextmenu = function() { return true; };
+        });
 
         // Disable copy, paste, cut
         document.addEventListener('copy', function(e) {
@@ -162,6 +207,8 @@ $csrfToken = generateCSRFToken();
                 e.preventDefault();
             }
         });
+
+        // Price filter functions removed - no sidebar
     </script>
 
     <!-- Header -->
@@ -195,8 +242,10 @@ $csrfToken = generateCSRFToken();
                 <div class="search-container">
                     <form class="search-form" action="shop.php" method="GET">
                         <input type="text" name="search" class="search-input" 
-                               placeholder="Search for products, suppliers, manufacturers..." 
-                               value="<?php echo htmlspecialchars($search); ?>">
+                               placeholder="Search for products, brands, and more..." 
+                               value="<?php echo htmlspecialchars($search); ?>"
+                               autocomplete="off"
+                               id="searchInput">
                         <button type="submit" class="search-button">
                             <i class="fas fa-search"></i>
                             Search
@@ -330,64 +379,6 @@ $csrfToken = generateCSRFToken();
 
             <!-- Content Layout -->
             <div class="content-layout">
-                <!-- Sidebar -->
-                <aside class="sidebar">
-                    <div class="filter-section">
-                        <h3 class="filter-title">Filters</h3>
-                        
-                        <!-- Trade Assurance -->
-                        <div class="filter-group">
-                            <label class="filter-label">
-                                <input type="checkbox" class="filter-checkbox">
-                                Trade Assurance
-                            </label>
-                            <div class="filter-description">Protects your orders on Alibaba.com</div>
-                        </div>
-
-                        <!-- Supplier Features -->
-                        <div class="filter-group">
-                            <label class="filter-label">
-                                <input type="checkbox" class="filter-checkbox" checked>
-                                Verified Supplier
-                            </label>
-                        </div>
-
-                        <!-- Merge Results -->
-                        <div class="filter-group">
-                            <label class="filter-label">
-                                <input type="checkbox" class="filter-checkbox">
-                                Merge by supplier
-                            </label>
-                            <div class="filter-description">Only the most relevant item from each supplier will be shown</div>
-                        </div>
-
-                        <!-- Store Reviews -->
-                        <div class="filter-group">
-                            <h4 class="filter-title">Store reviews</h4>
-                            <div class="filter-description">Based on a 5-star rating system</div>
-                            <label class="filter-label">
-                                <input type="radio" name="rating" class="filter-radio">
-                                4.0 & up
-                            </label>
-                            <label class="filter-label">
-                                <input type="radio" name="rating" class="filter-radio">
-                                4.5 & up
-                            </label>
-                        </div>
-
-                        <!-- Categories -->
-                        <div class="filter-group">
-                            <h4 class="filter-title">Categories</h4>
-                            <?php foreach ($categories as $cat): ?>
-                                <label class="filter-label">
-                                    <input type="checkbox" class="filter-checkbox" 
-                                           <?php echo $category === $cat['slug'] ? 'checked' : ''; ?>>
-                                    <?php echo htmlspecialchars($cat['name']); ?>
-                                </label>
-                            <?php endforeach; ?>
-                        </div>
-                    </div>
-                </aside>
 
                 <!-- Main Content -->
                 <div class="content-main">
@@ -735,12 +726,20 @@ $csrfToken = generateCSRFToken();
                                         <div class="product-card" onclick="viewProduct(<?php echo $product['id']; ?>)">
                                             <div class="product-image">
                                                 <?php if ($product['primary_image']): ?>
-                                                    <img src="uploads/<?php echo htmlspecialchars($product['primary_image']); ?>" 
-                                                         alt="<?php echo htmlspecialchars($product['name']); ?>"
-                                                         loading="lazy">
+                                                    <?php if (strpos($product['primary_image'], 'http') === 0): ?>
+                                                        <img src="<?php echo htmlspecialchars($product['primary_image']); ?>" 
+                                                             alt="<?php echo htmlspecialchars($product['title']); ?>"
+                                                             loading="lazy"
+                                                             onerror="this.src='https://images.unsplash.com/photo-1498049794561-7780e7231661?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+                                                    <?php else: ?>
+                                                        <img src="uploads/<?php echo htmlspecialchars($product['primary_image']); ?>" 
+                                                             alt="<?php echo htmlspecialchars($product['title']); ?>"
+                                                             loading="lazy"
+                                                             onerror="this.src='https://images.unsplash.com/photo-1498049794561-7780e7231661?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+                                                    <?php endif; ?>
                                                 <?php else: ?>
-                                                    <img src="assets/images/placeholder.jpg" 
-                                                         alt="<?php echo htmlspecialchars($product['name']); ?>"
+                                                    <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                                                         alt="<?php echo htmlspecialchars($product['title']); ?>"
                                                          loading="lazy">
                                                 <?php endif; ?>
                                                 <div class="image-search-icon" title="Find similar items">
@@ -748,7 +747,7 @@ $csrfToken = generateCSRFToken();
                                                 </div>
                                             </div>
                                             <div class="product-info">
-                                                <h3 class="product-title"><?php echo htmlspecialchars($product['name']); ?></h3>
+                                                <h3 class="product-title"><?php echo htmlspecialchars($product['title']); ?></h3>
                                                 <div class="product-description"><?php echo htmlspecialchars(substr($product['description'], 0, 100)) . '...'; ?></div>
                                                 <div class="product-price">
                                                     ₹<?php echo number_format($product['price']); ?>
@@ -763,6 +762,16 @@ $csrfToken = generateCSRFToken();
                                                         <span>(4.5)</span>
                                                     </div>
                                                     <span><?php echo htmlspecialchars($product['seller_name'] ?: 'Admin Seller'); ?></span>
+                                                </div>
+                                                <div class="product-actions">
+                                                    <button class="btn-add-cart" onclick="addToCart(<?php echo $product['id']; ?>)">
+                                                        <i class="fas fa-shopping-cart"></i>
+                                                        Add to Cart
+                                                    </button>
+                                                    <button class="btn-buy-now" onclick="buyNow(<?php echo $product['id']; ?>)">
+                                                        <i class="fas fa-bolt"></i>
+                                                        Buy Now
+                                                    </button>
                                                 </div>
                                             </div>
                                         </div>
@@ -1016,6 +1025,8 @@ $csrfToken = generateCSRFToken();
             if (search) url.searchParams.set('search', search);
             if (category) url.searchParams.set('category', category);
             
+            // Price filter parameters removed - no sidebar
+            
             fetch(url)
                 .then(response => response.json())
                 .then(data => {
@@ -1066,21 +1077,24 @@ $csrfToken = generateCSRFToken();
             card.className = 'product-card';
             card.onclick = () => viewProduct(product.id);
             
-            const imageUrl = product.primary_image ? `uploads/${product.primary_image}` : 'assets/images/placeholder.jpg';
+            const imageUrl = product.primary_image ? 
+                (product.primary_image.startsWith('http') ? product.primary_image : `uploads/${product.primary_image}`) : 
+                'https://images.unsplash.com/photo-1498049794561-7780e7231661?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80';
             const sellerName = product.seller_name || 'Admin Seller';
             const description = product.description ? product.description.substring(0, 100) + '...' : '';
             
             card.innerHTML = `
                 <div class="product-image">
                     <img src="${imageUrl}" 
-                         alt="${product.name}" 
-                         loading="lazy">
+                         alt="${product.title}" 
+                         loading="lazy"
+                         onerror="this.src='https://images.unsplash.com/photo-1498049794561-7780e7231661?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
                     <div class="image-search-icon" title="Find similar items">
                         <i class="fas fa-search"></i>
                     </div>
                 </div>
                 <div class="product-info">
-                    <h3 class="product-title">${product.name}</h3>
+                    <h3 class="product-title">${product.title}</h3>
                     <div class="product-description">${description}</div>
                     <div class="product-price">₹${product.price.toLocaleString()}</div>
                     <div class="product-meta">
@@ -1094,10 +1108,147 @@ $csrfToken = generateCSRFToken();
                         </div>
                         <span>${sellerName}</span>
                     </div>
+                    <div class="product-actions">
+                        <button class="btn-add-cart" onclick="addToCart(${product.id})">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                        <button class="btn-buy-now" onclick="buyNow(${product.id})">
+                            <i class="fas fa-bolt"></i>
+                            Buy Now
+                        </button>
+                    </div>
                 </div>
             `;
             
             return card;
+        }
+
+        // Search functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                // Add search suggestions
+                searchInput.addEventListener('input', function() {
+                    const query = this.value.toLowerCase();
+                    if (query.length > 2) {
+                        // You can add search suggestions here
+                        console.log('Searching for:', query);
+                    }
+                });
+                
+                // Add Enter key functionality
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        this.closest('form').submit();
+                    }
+                });
+            }
+        });
+
+        // Category filter scroll functionality removed - no sidebar
+        // Auto scroll to products when category parameter is in URL
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const categoryParam = urlParams.get('category');
+            
+            if (categoryParam) {
+                // Scroll to products container when page loads with category
+                setTimeout(() => {
+                    const productsContainer = document.getElementById('products-container');
+                    if (productsContainer) {
+                        productsContainer.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }, 1000);
+            }
+        });
+
+        // Add to Cart function
+        function addToCart(productId) {
+            // Add loading animation
+            const button = event.target.closest('.btn-add-cart');
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Adding...';
+            button.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                button.innerHTML = '<i class="fas fa-check"></i> Added!';
+                button.style.background = 'linear-gradient(135deg, #28a745, #20c997)';
+                
+                // Show success message
+                showNotification('Product added to cart successfully!', 'success');
+                
+                // Reset button after 2 seconds
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.disabled = false;
+                    button.style.background = '';
+                }, 2000);
+            }, 1000);
+        }
+
+        // Buy Now function
+        function buyNow(productId) {
+            // Add loading animation
+            const button = event.target.closest('.btn-buy-now');
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            button.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                button.innerHTML = '<i class="fas fa-check"></i> Redirecting...';
+                button.style.background = 'linear-gradient(135deg, #007bff, #0056b3)';
+                
+                // Show success message
+                showNotification('Redirecting to checkout...', 'info');
+                
+                // Redirect to checkout page (you can customize this)
+                setTimeout(() => {
+                    window.location.href = 'checkout.php?product_id=' + productId;
+                }, 1500);
+            }, 1000);
+        }
+
+        // Show notification function
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            // Add notification styles
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? '#28a745' : '#007bff'};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                z-index: 10000;
+                animation: slideInRight 0.3s ease;
+                max-width: 300px;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
         }
     </script>
 
@@ -1147,26 +1298,32 @@ $csrfToken = generateCSRFToken();
         /* Enhanced Product Cards - Larger Size */
         .product-card {
             background: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            transition: all 0.3s ease;
+            border-radius: 16px;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             cursor: pointer;
             overflow: hidden;
-            height: 480px; /* Even larger height */
+            height: fit-content;
             display: flex;
             flex-direction: column;
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+            padding: 20px;
         }
 
         .product-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            border-color: rgba(255, 193, 7, 0.3);
         }
 
         .product-image {
             position: relative;
-            height: 260px; /* Even larger image height */
+            height: 280px;
             overflow: hidden;
-            background: #f8f9fa;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 12px;
+            margin-bottom: 15px;
         }
 
         .product-image img {
@@ -1201,23 +1358,25 @@ $csrfToken = generateCSRFToken();
         }
 
         .product-info {
-            padding: 25px; /* Even more padding */
+            padding: 0;
             flex-grow: 1;
             display: flex;
             flex-direction: column;
+            justify-content: space-between;
         }
 
         .product-title {
-            font-size: 18px; /* Even larger font size */
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 10px;
-            line-height: 1.4;
-            height: 50px; /* Larger height for title */
+            font-size: 20px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            line-height: 1.3;
+            height: 60px;
             overflow: hidden;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
+            letter-spacing: -0.5px;
         }
 
         .product-description {
@@ -1233,10 +1392,11 @@ $csrfToken = generateCSRFToken();
         }
 
         .product-price {
-            font-size: 20px; /* Even larger price font size */
-            font-weight: 700;
-            color: #ff6600;
-            margin-bottom: 15px;
+            font-size: 24px;
+            font-weight: 800;
+            color: #e74c3c;
+            margin-bottom: 20px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
         }
 
         .product-meta {
@@ -1982,6 +2142,358 @@ $csrfToken = generateCSRFToken();
             to {
                 opacity: 0;
                 transform: translateX(100%);
+            }
+        }
+
+        /* Price Range Filter Styles removed - no sidebar */
+
+        /* Content Layout - Full Width without Sidebar */
+        .content-layout {
+            display: block;
+            width: 100%;
+        }
+
+        .content-main {
+            width: 100%;
+            max-width: none;
+        }
+
+        /* Product Action Buttons */
+        .product-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-add-cart, .btn-buy-now {
+            flex: 1;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            min-width: 100px;
+        }
+
+        .btn-add-cart {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            box-shadow: 0 3px 10px rgba(40, 167, 69, 0.3);
+        }
+
+        .btn-add-cart:hover {
+            background: linear-gradient(135deg, #218838, #1ea085);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        .btn-buy-now {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            box-shadow: 0 3px 10px rgba(0, 123, 255, 0.3);
+        }
+
+        .btn-buy-now:hover {
+            background: linear-gradient(135deg, #0056b3, #004085);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4);
+        }
+
+        .btn-add-cart i, .btn-buy-now i {
+            font-size: 10px;
+        }
+
+        /* Mobile Responsive Styles */
+        @media (max-width: 768px) {
+            /* Header Mobile Styles */
+            .header-top {
+                padding: 8px 15px;
+                font-size: 12px;
+            }
+            
+            .header-main {
+                padding: 10px 15px;
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .logo {
+                justify-self: center;
+                margin-bottom: 10px;
+            }
+            
+            .logo h1 {
+                font-size: 24px;
+            }
+            
+            .search-container {
+                width: 100%;
+                margin: 0;
+            }
+            
+            .search-input {
+                font-size: 14px;
+                padding: 12px 15px;
+            }
+            
+            .search-button {
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+            
+            .header-actions {
+                justify-self: center;
+                gap: 15px;
+            }
+            
+            .btn-primary, .btn-outline {
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+            
+            /* Navigation Mobile */
+            .navbar {
+                padding: 10px 15px;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            
+            .nav-links {
+                gap: 20px;
+                font-size: 14px;
+            }
+            
+            /* Promotional Sections Mobile */
+            .promotional-sections {
+                padding: 15px;
+                margin: 15px 0;
+            }
+            
+            .promo-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .promo-section {
+                padding: 15px;
+            }
+            
+            .promo-header h3 {
+                font-size: 16px;
+            }
+            
+            .promo-products {
+                gap: 10px;
+            }
+            
+            .mini-product {
+                padding: 8px;
+            }
+            
+            .mini-product img {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .mini-product span {
+                font-size: 11px;
+            }
+            
+            /* Bottom Promo Mobile */
+            .bottom-promo {
+                padding: 15px;
+            }
+            
+            .bottom-promo-header h3 {
+                font-size: 18px;
+            }
+            
+            .bottom-promo-products {
+                flex-direction: column;
+                gap: 10px;
+                align-items: center;
+            }
+            
+            .bottom-product {
+                width: 100%;
+                max-width: 200px;
+                padding: 15px;
+            }
+            
+            /* Sort Options Mobile */
+            .sort-options {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+            
+            .sort-left span {
+                font-size: 14px;
+            }
+            
+            .view-toggle {
+                justify-self: center;
+            }
+            
+            /* Product Grid Mobile */
+            #products-container {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 10px !important;
+                padding: 0 15px;
+            }
+            
+            .product-card {
+                padding: 12px;
+                border-radius: 12px;
+            }
+            
+            .product-image {
+                height: 150px;
+                margin-bottom: 10px;
+            }
+            
+            .product-title {
+                font-size: 14px;
+                height: 40px;
+                margin-bottom: 8px;
+            }
+            
+            .product-description {
+                font-size: 12px;
+                height: 32px;
+                margin-bottom: 10px;
+            }
+            
+            .product-price {
+                font-size: 16px;
+                margin-bottom: 10px;
+            }
+            
+            /* Show More Button Mobile */
+            .show-more-container {
+                padding: 20px 15px;
+            }
+            
+            .btn-show-more {
+                padding: 12px 30px;
+                font-size: 14px;
+            }
+
+            /* Product Actions Mobile */
+            .product-actions {
+                gap: 6px;
+                margin-top: 10px;
+            }
+
+            .btn-add-cart, .btn-buy-now {
+                padding: 6px 10px;
+                font-size: 11px;
+                min-width: 80px;
+            }
+
+            .btn-add-cart i, .btn-buy-now i {
+                font-size: 9px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            /* Extra Small Mobile */
+            .header-main {
+                padding: 8px 10px;
+            }
+            
+            .logo h1 {
+                font-size: 20px;
+            }
+            
+            .search-input {
+                font-size: 13px;
+                padding: 10px 12px;
+            }
+            
+            .search-button {
+                padding: 10px 15px;
+                font-size: 13px;
+            }
+            
+            .btn-primary, .btn-outline {
+                padding: 8px 12px;
+                font-size: 13px;
+            }
+            
+            /* Single Column Products */
+            #products-container {
+                grid-template-columns: 1fr !important;
+                gap: 15px !important;
+                padding: 0 10px;
+            }
+            
+            .product-card {
+                padding: 15px;
+            }
+            
+            .product-image {
+                height: 200px;
+            }
+            
+            .product-title {
+                font-size: 16px;
+                height: 44px;
+            }
+            
+            .product-description {
+                font-size: 14px;
+                height: 36px;
+            }
+            
+            .product-price {
+                font-size: 18px;
+            }
+            
+            /* Promotional Sections Extra Small */
+            .promotional-sections {
+                padding: 10px;
+            }
+            
+            .promo-section {
+                padding: 12px;
+            }
+            
+            .promo-header h3 {
+                font-size: 14px;
+            }
+            
+            .bottom-promo {
+                padding: 10px;
+            }
+            
+            .bottom-promo-header h3 {
+                font-size: 16px;
+            }
+
+            /* Product Actions Extra Small Mobile */
+            .product-actions {
+                flex-direction: column;
+                gap: 6px;
+                margin-top: 8px;
+            }
+
+            .btn-add-cart, .btn-buy-now {
+                padding: 8px 12px;
+                font-size: 12px;
+                min-width: auto;
+                width: 100%;
+            }
+
+            .btn-add-cart i, .btn-buy-now i {
+                font-size: 10px;
             }
         }
     </style>

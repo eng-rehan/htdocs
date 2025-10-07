@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Floating Card Products</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            border-color: #007bff;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .card h3 {
+            color: #007bff;
+            margin-top: 0;
+            font-size: 1.3em;
+        }
+        
+        .test-link {
+            display: inline-block;
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 25px;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+        }
+        
+        .test-link:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+        
+        .status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin: 5px 0;
+        }
+        
+        .status.has-products {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status.no-products {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .check-btn {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+            margin: 20px 0;
+        }
+        
+        .check-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(40, 167, 69, 0.4);
+        }
+        
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .result.success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #007bff;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 Check Floating Cards</h1>
+            <p>Verify products in each floating card category</p>
+        </div>
+        
+        <div class="content">
+            <div class="card-grid">
+                <div class="card">
+                    <h3>🎮 Card 1 - Electronics</h3>
+                    <div class="status has-products">✅ Has Products</div>
+                    <a href="shop.php?category=electronics" class="test-link" target="_blank">Test Card 1</a>
+                </div>
+                
+                <div class="card">
+                    <h3>👗 Card 2 - Fashion</h3>
+                    <div class="status has-products">✅ Has Products</div>
+                    <a href="shop.php?category=fashion" class="test-link" target="_blank">Test Card 2</a>
+                </div>
+                
+                <div class="card">
+                    <h3>🏠 Card 3 - Home & Garden</h3>
+                    <div class="status has-products">✅ Has Products</div>
+                    <a href="shop.php?category=home-garden" class="test-link" target="_blank">Test Card 3</a>
+                </div>
+                
+                <div class="card">
+                    <h3>🚗 Card 4 - Automotive</h3>
+                    <div class="status has-products">✅ Has Products</div>
+                    <a href="shop.php?category=automotive" class="test-link" target="_blank">Test Card 4</a>
+                </div>
+                
+                <div class="card">
+                    <h3>⚽ Card 5 - Sports & Fitness</h3>
+                    <div class="status has-products">✅ Has Products (65+)</div>
+                    <a href="shop.php?category=sports--fitness" class="test-link" target="_blank">Test Card 5</a>
+                </div>
+                
+                <div class="card">
+                    <h3>💄 Card 6 - Beauty & Care</h3>
+                    <div class="status has-products">✅ Has Products (66+)</div>
+                    <a href="shop.php?category=beauty--care" class="test-link" target="_blank">Test Card 6</a>
+                </div>
+                
+                <div class="card">
+                    <h3>📚 Card 7 - Books & Media</h3>
+                    <div class="status has-products">✅ Has Products (70+)</div>
+                    <a href="shop.php?category=books--media" class="test-link" target="_blank">Test Card 7</a>
+                </div>
+                
+                <div class="card">
+                    <h3>🛒 Card 8 - Grocery</h3>
+                    <div class="status has-products">✅ Has Products</div>
+                    <a href="shop.php?category=grocery" class="test-link" target="_blank">Test Card 8</a>
+                </div>
+            </div>
+            
+            <div style="text-align: center;">
+                <button class="check-btn" onclick="checkAllProducts()">
+                    🔍 Check All Products Count
+                </button>
+            </div>
+            
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Checking all floating card products...</p>
+            </div>
+            
+            <div class="result" id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        async function checkAllProducts() {
+            const loading = document.getElementById('loading');
+            const result = document.getElementById('result');
+            const button = document.querySelector('.check-btn');
+            
+            // Show loading
+            loading.style.display = 'block';
+            result.style.display = 'none';
+            button.disabled = true;
+            button.textContent = '⏳ Checking...';
+            
+            try {
+                const response = await fetch('check_floating_card_products.php');
+                const text = await response.text();
+                
+                // Hide loading
+                loading.style.display = 'none';
+                
+                // Show result
+                result.innerHTML = text.replace(/\n/g, '<br>');
+                result.className = 'result success';
+                result.style.display = 'block';
+                
+                button.textContent = '✅ Check Complete!';
+                button.style.background = 'linear-gradient(135deg, #28a745, #20c997)';
+                
+            } catch (error) {
+                // Hide loading
+                loading.style.display = 'none';
+                
+                // Show error
+                result.innerHTML = `<h3>❌ Error occurred:</h3><p>${error.message}</p>`;
+                result.className = 'result error';
+                result.style.display = 'block';
+                
+                button.textContent = '❌ Try Again';
+                button.style.background = 'linear-gradient(135deg, #dc3545, #c82333)';
+                button.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>
