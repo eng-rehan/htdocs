@@ -75,6 +75,42 @@ $csrfToken = generateCSRFToken();
         });
     </script>
 
+    <!-- Mobile Header -->
+    <div class="flipkart-mobile-header">
+        <!-- Hamburger Menu (Left) -->
+        <button class="flipkart-menu-btn" id="flipkartMobileMenuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <!-- Logo -->
+        <a href="index.php" class="flipkart-logo">
+            <div class="flipkart-logo-icon">A</div>
+            <span class="logo-text">Alibaba</span>
+        </a>
+        
+        <!-- Blank Space (flex-grow) -->
+        <div class="header-spacer"></div>
+        
+        <!-- Login Icon with Text -->
+        <?php if (isLoggedIn()): ?>
+            <a href="profile.php" class="mobile-login-btn">
+                <i class="fas fa-user"></i>
+                <span>Account</span>
+            </a>
+        <?php else: ?>
+            <a href="login.php" class="mobile-login-btn">
+                <i class="fas fa-sign-in-alt"></i>
+                <span>Login</span>
+            </a>
+        <?php endif; ?>
+        
+        <!-- Cart Icon -->
+        <a href="cart.php" class="flipkart-cart-btn">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="flipkart-cart-count">0</span>
+        </a>
+    </div>
+
     <!-- Header -->
     <header class="header">
         <!-- Top Header -->
@@ -97,206 +133,175 @@ $csrfToken = generateCSRFToken();
 
         <!-- Main Header -->
         <div class="header-main">
-                <!-- Logo -->
-                <a href="index.php" class="logo">
-                    <div class="logo-icon">A</div>
-                <?php echo SITE_NAME; ?>
-                </a>
-
-                <!-- Search Bar -->
-                <div class="search-container">
+            <!-- Search Bar -->
+            <div class="search-container">
                 <form class="search-form" action="shop.php" method="GET">
-                        <input type="text" name="search" class="search-input" 
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" name="search" class="search-input" 
                            placeholder="Search for products, suppliers, manufacturers...">
-                        <button type="submit" class="search-button">
+                </form>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div class="mobile-nav" id="mobileNav">
+            <div class="mobile-nav-header">
+                <div class="mobile-nav-logo">
+                    <div class="logo-icon">A</div>
+                    <?php echo SITE_NAME; ?>
+                </div>
+                <button class="mobile-nav-close" id="mobileNavClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="mobile-nav-content">
+                <div class="mobile-search">
+                    <form class="mobile-search-form" action="shop.php" method="GET">
+                        <input type="text" name="search" class="mobile-search-input" 
+                               placeholder="Search products...">
+                        <button type="submit" class="mobile-search-button">
                             <i class="fas fa-search"></i>
-                            Search
                         </button>
                     </form>
                 </div>
-
-                <!-- Header Actions -->
-                <div class="header-actions">
-                    <div class="delivery-info">
-                        <i class="fas fa-flag"></i>
-                    <span>Deliver to: Worldwide</span>
-                    </div>
-                    <div class="language-selector">
-                        <i class="fas fa-globe"></i>
-                    <span>English-USD</span>
-                    </div>
-                    <div class="header-icons">
-                        <i class="fas fa-shopping-cart header-icon"></i>
-                        <i class="fas fa-heart header-icon"></i>
-                    </div>
-                    <div class="auth-buttons">
-                        <?php if (isLoggedIn()): ?>
-                            <a href="profile.php" class="btn-signin">
-                                <i class="fas fa-user"></i>
-                                My Account
-                            </a>
-                            <a href="logout.php" class="btn-signin">Logout</a>
-                        <?php else: ?>
-                            <a href="login.php" class="btn-signin">
-                                <i class="fas fa-user"></i>
-                                Sign in
-                            </a>
-                            <a href="register.php" class="btn-register">Create account</a>
-                        <?php endif; ?>
-                    </div>
-                </div>
-            </div>
-    </header>
-
-    <!-- Quick Categories (Flipkart Style) -->
-    <section class="quick-categories">
-        <div class="categories-container">
-            <div class="category-item" data-category="electronics">
-                <div class="category-image">
-                    <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Electronics">
-                    <div class="category-overlay">
-                        <i class="fas fa-mobile-alt"></i>
-                </div>
-                </div>
-                <span>Electronics</span>
-            </div>
-            <div class="category-item" data-category="fashion">
-                <div class="category-image">
-                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Fashion">
-                    <div class="category-overlay">
-                        <i class="fas fa-tshirt"></i>
-            </div>
-                </div>
-                <span>Fashion</span>
-            </div>
-            <div class="category-item" data-category="home-garden">
-                <div class="category-image">
-                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Home">
-                    <div class="category-overlay">
+                
+                <div class="mobile-nav-links">
+                    <a href="index.php" class="mobile-nav-link">
                         <i class="fas fa-home"></i>
+                        Home
+                    </a>
+                    <a href="shop.php" class="mobile-nav-link">
+                        <i class="fas fa-shopping-bag"></i>
+                        Shop
+                    </a>
+                </div>
+                
+                <!-- Alibaba-style Navigation Menu -->
+                <div class="mobile-alibaba-nav">
+                    <h3 class="mobile-nav-section-title">Navigation</h3>
+                    <div class="mobile-nav-section">
+                        <a href="#" class="mobile-nav-item">
+                            <i class="fas fa-th-large"></i>
+                            All categories
+                        </a>
+                        <a href="#" class="mobile-nav-item">
+                            <i class="fas fa-star"></i>
+                            Featured selections
+                        </a>
+                    </div>
+                    
+                    <div class="mobile-nav-section">
+                        <a href="#" class="mobile-nav-item">
+                            <i class="fas fa-shield-alt"></i>
+                            Order protections
+                        </a>
+                        <a href="#" class="mobile-nav-item">
+                            <i class="fas fa-robot"></i>
+                            AI sourcing agent
+                        </a>
+                        <a href="#" class="mobile-nav-item">
+                            <i class="fas fa-user-tie"></i>
+                            Buyer Central
+                        </a>
+                    </div>
+                    
+                    <div class="mobile-nav-section">
+                        <a href="#" class="mobile-nav-item">
+                            <i class="fas fa-mobile-alt"></i>
+                            App & extension
+                        </a>
+                        <a href="#" class="mobile-nav-item">
+                            <i class="fas fa-store"></i>
+                            Become a supplier
+                        </a>
+                        <a href="#" class="mobile-nav-item">
+                            <i class="fas fa-question-circle"></i>
+                            Help Center
+                        </a>
                     </div>
                 </div>
-                <span>Home & Garden</span>
-            </div>
-            <div class="category-item" data-category="automotive">
-                <div class="category-image">
-                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Automotive">
-                    <div class="category-overlay">
-                        <i class="fas fa-car"></i>
+                
+                <!-- Mobile Categories -->
+                <div class="mobile-categories">
+                    <h3 class="mobile-categories-title">Categories</h3>
+                    <div class="mobile-categories-grid">
+                        <a href="shop.php?category=electronics" class="mobile-category-item">
+                            <div class="mobile-category-image">
+                                <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Electronics">
+                            </div>
+                            <span>Electronics</span>
+                        </a>
+                        <a href="shop.php?category=fashion" class="mobile-category-item">
+                            <div class="mobile-category-image">
+                                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Fashion">
+                            </div>
+                            <span>Fashion</span>
+                        </a>
+                        <a href="shop.php?category=home-garden" class="mobile-category-item">
+                            <div class="mobile-category-image">
+                                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Home & Garden">
+                            </div>
+                            <span>Home & Garden</span>
+                        </a>
+                        <a href="shop.php?category=sports-fitness" class="mobile-category-item">
+                            <div class="mobile-category-image">
+                                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Sports & Fitness">
+                            </div>
+                            <span>Sports & Fitness</span>
+                        </a>
+                        <a href="shop.php?category=beauty-care" class="mobile-category-item">
+                            <div class="mobile-category-image">
+                                <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Beauty & Care">
+                            </div>
+                            <span>Beauty & Care</span>
+                        </a>
+                        <a href="shop.php?category=books-media" class="mobile-category-item">
+                            <div class="mobile-category-image">
+                                <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Books & Media">
+                            </div>
+                            <span>Books & Media</span>
+                        </a>
+                        <a href="shop.php?category=automotive" class="mobile-category-item">
+                            <div class="mobile-category-image">
+                                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Automotive">
+                            </div>
+                            <span>Automotive</span>
+                        </a>
+                        <a href="shop.php?category=grocery" class="mobile-category-item">
+                            <div class="mobile-category-image">
+                                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Grocery">
+                            </div>
+                            <span>Grocery</span>
+                        </a>
                     </div>
                 </div>
-                <span>Automotive</span>
-            </div>
-            <div class="category-item" data-category="sports--fitness">
-                <div class="category-image">
-                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Sports">
-                    <div class="category-overlay">
-                        <i class="fas fa-futbol"></i>
-                    </div>
+                
+                <div class="mobile-nav-auth">
+                    <?php if (isLoggedIn()): ?>
+                        <a href="profile.php" class="mobile-auth-btn mobile-profile">
+                            <i class="fas fa-user"></i>
+                            My Account
+                        </a>
+                        <a href="logout.php" class="mobile-auth-btn mobile-logout">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </a>
+                    <?php else: ?>
+                        <a href="login.php" class="mobile-auth-btn mobile-login">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Sign In
+                        </a>
+                        <a href="register.php" class="mobile-auth-btn mobile-register">
+                            <i class="fas fa-user-plus"></i>
+                            Create Account
+                        </a>
+                    <?php endif; ?>
                 </div>
-                <span>Sports & Fitness</span>
-            </div>
-            <div class="category-item" data-category="books--media">
-                <div class="category-image">
-                    <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Books">
-                    <div class="category-overlay">
-                        <i class="fas fa-book"></i>
-                    </div>
-                </div>
-                <span>Books & Media</span>
-            </div>
-            <div class="category-item" data-category="beauty--care">
-                <div class="category-image">
-                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Beauty">
-                    <div class="category-overlay">
-                        <i class="fas fa-palette"></i>
-                    </div>
-                </div>
-                <span>Beauty & Care</span>
-            </div>
-            <div class="category-item" data-category="toys">
-                <div class="category-image">
-                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Toys">
-                    <div class="category-overlay">
-                        <i class="fas fa-gamepad"></i>
-                    </div>
-                </div>
-                <span>Toys & Games</span>
-            </div>
-            <div class="category-item" data-category="grocery">
-                <div class="category-image">
-                    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Grocery">
-                    <div class="category-overlay">
-                        <i class="fas fa-shopping-basket"></i>
-                    </div>
-                </div>
-                <span>Grocery</span>
-            </div>
-            <div class="category-item" data-category="health">
-                <div class="category-image">
-                    <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Health">
-                    <div class="category-overlay">
-                        <i class="fas fa-heartbeat"></i>
-                    </div>
-                </div>
-                <span>Health & Wellness</span>
-            </div>
-            <div class="category-item" data-category="office">
-                <div class="category-image">
-                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Office">
-                    <div class="category-overlay">
-                        <i class="fas fa-briefcase"></i>
-                    </div>
-                </div>
-                <span>Office Supplies</span>
-            </div>
-            <div class="category-item" data-category="jewelry">
-                <div class="category-image">
-                    <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Jewelry">
-                    <div class="category-overlay">
-                        <i class="fas fa-gem"></i>
-                    </div>
-                </div>
-                <span>Jewelry & Watches</span>
-            </div>
-            <div class="category-item" data-category="pet">
-                <div class="category-image">
-                    <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Pet">
-                    <div class="category-overlay">
-                        <i class="fas fa-paw"></i>
-                    </div>
-                </div>
-                <span>Pet Supplies</span>
-            </div>
-            <div class="category-item" data-category="baby">
-                <div class="category-image">
-                    <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Baby">
-                    <div class="category-overlay">
-                        <i class="fas fa-baby"></i>
-                    </div>
-                </div>
-                <span>Baby & Kids</span>
-            </div>
-            <div class="category-item" data-category="industrial">
-                <div class="category-image">
-                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Industrial">
-                    <div class="category-overlay">
-                        <i class="fas fa-industry"></i>
-                    </div>
-                </div>
-                <span>Industrial</span>
-            </div>
-            <div class="category-item" data-category="more">
-                <div class="category-image">
-                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="More">
-                    <div class="category-overlay">
-                        <i class="fas fa-ellipsis-h"></i>
-                    </div>
-                </div>
-                <span>More Categories</span>
             </div>
         </div>
-    </section>
+    </header>
+
 
     <!-- Image Slider -->
     <section class="image-slider">
@@ -1098,6 +1103,58 @@ $csrfToken = generateCSRFToken();
                 !['INPUT', 'TEXTAREA'].includes(e.target.tagName)) {
                 e.preventDefault();
             }
+        });
+
+        // Mobile Navigation Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileNav = document.getElementById('mobileNav');
+            const mobileNavClose = document.getElementById('mobileNavClose');
+            
+            // Flipkart Mobile Menu Toggle
+            const flipkartMenuToggle = document.getElementById('flipkartMobileMenuToggle');
+            
+            // Flipkart mobile menu functionality
+            if (flipkartMenuToggle) {
+                flipkartMenuToggle.addEventListener('click', function() {
+                    mobileNav.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            }
+
+            // Close mobile menu
+            if (mobileNavClose) {
+                mobileNavClose.addEventListener('click', function() {
+                    mobileNav.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                });
+            }
+
+            // Close mobile menu when clicking outside
+            if (mobileNav) {
+                mobileNav.addEventListener('click', function(e) {
+                    if (e.target === mobileNav) {
+                        mobileNav.classList.remove('active');
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+            }
+
+            // Close mobile menu when clicking on nav links
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link, .mobile-auth-btn, .mobile-category-item, .mobile-nav-item');
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileNav.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                });
+            });
+
+            // Handle window resize
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    mobileNav.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
         });
 
         function viewProduct(productId) {
@@ -2255,294 +2312,27 @@ $csrfToken = generateCSRFToken();
             background: rgba(255, 255, 255, 0.8);
         }
 
-        /* Quick Categories with Advanced Animations */
-        .quick-categories {
-            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
-            padding: 30px 0;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .quick-categories::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.1) 100%);
-            animation: shimmer 3s ease-in-out infinite;
-        }
 
         @keyframes shimmer {
             0%, 100% { transform: translateX(-100%); }
             50% { transform: translateX(100%); }
         }
 
-        .categories-container {
-            display: grid;
-            grid-template-columns: repeat(8, 1fr);
-            gap: 15px;
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 20px;
-            position: relative;
-            z-index: 2;
-        }
 
-        .category-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            padding: 20px 15px;
-            background: rgba(255, 255, 255, 0.9);
-            border-radius: 15px;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            cursor: pointer;
-            min-width: 100px;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            animation: slideInUp 0.6s ease-out forwards;
-            opacity: 0;
-            transform: translateY(30px);
-        }
 
-        .category-item:nth-child(1) { animation-delay: 0.1s; }
-        .category-item:nth-child(2) { animation-delay: 0.2s; }
-        .category-item:nth-child(3) { animation-delay: 0.3s; }
-        .category-item:nth-child(4) { animation-delay: 0.4s; }
-        .category-item:nth-child(5) { animation-delay: 0.5s; }
-        .category-item:nth-child(6) { animation-delay: 0.6s; }
-        .category-item:nth-child(7) { animation-delay: 0.7s; }
-        .category-item:nth-child(8) { animation-delay: 0.8s; }
-        .category-item:nth-child(9) { animation-delay: 0.9s; }
-        .category-item:nth-child(10) { animation-delay: 1.0s; }
-        .category-item:nth-child(11) { animation-delay: 1.1s; }
-        .category-item:nth-child(12) { animation-delay: 1.2s; }
-        .category-item:nth-child(13) { animation-delay: 1.3s; }
-        .category-item:nth-child(14) { animation-delay: 1.4s; }
-        .category-item:nth-child(15) { animation-delay: 1.5s; }
-        .category-item:nth-child(16) { animation-delay: 1.6s; }
 
-        @keyframes slideInUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
 
-        @keyframes pulse {
-            0%, 100% {
-                transform: scale(1);
-                box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            }
-            50% {
-                transform: scale(1.02);
-                box-shadow: 0 6px 20px rgba(0,0,0,0.15);
-            }
-        }
 
-        .category-item::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-            transition: left 0.5s;
-        }
 
-        .category-item:hover::before {
-            left: 100%;
-        }
 
-        .category-item:hover {
-            background: rgba(255, 255, 255, 1);
-            transform: translateY(-8px) scale(1.05);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-        }
 
-        .category-image {
-            width: 80px;
-            height: 80px;
-            border-radius: 20px;
-            position: relative;
-            overflow: hidden;
-            margin-bottom: 12px;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
 
-        .category-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: all 0.3s ease;
-        }
 
-        .category-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(135deg, rgba(255, 107, 107, 0.8), rgba(255, 167, 38, 0.8));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: all 0.3s ease;
-            border-radius: 20px;
-        }
 
-        .category-overlay i {
-            font-size: 28px;
-            color: white;
-            transition: all 0.3s ease;
-        }
 
-        .category-item:hover .category-image {
-            transform: scale(1.1) rotate(5deg);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
-        }
 
-        .category-item:hover .category-image img {
-            transform: scale(1.1);
-        }
 
-        .category-item:hover .category-overlay {
-            opacity: 1;
-        }
 
-        .category-item:hover .category-overlay i {
-            transform: scale(1.2) rotate(360deg);
-        }
-
-        .category-item span {
-            font-size: 13px;
-            color: #333;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            position: relative;
-            z-index: 2;
-        }
-
-        .category-item:hover span {
-            color: #ff6b6b;
-            transform: translateY(-2px);
-        }
-
-        .category-item:hover span {
-            color: #7378D9;
-        }
-
-        /* Additional Image Effects */
-        .category-image::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
-            transform: translateX(-100%);
-            transition: transform 0.6s ease;
-            z-index: 1;
-        }
-
-        .category-item:hover .category-image::before {
-            transform: translateX(100%);
-        }
-
-        /* Glow effect on hover */
-        .category-item:hover .category-image {
-            box-shadow: 0 0 20px rgba(255, 107, 107, 0.4), 0 8px 25px rgba(0,0,0,0.2);
-        }
-
-        /* Responsive Design for Categories */
-        @media (max-width: 1200px) {
-            .categories-container {
-                grid-template-columns: repeat(6, 1fr);
-                gap: 12px;
-            }
-        }
-
-        @media (max-width: 992px) {
-            .categories-container {
-                grid-template-columns: repeat(5, 1fr);
-            gap: 10px;
-            }
-            
-            .category-item {
-                padding: 15px 10px;
-                min-width: 80px;
-            }
-            
-            .category-image {
-                width: 60px;
-                height: 60px;
-            }
-            
-            .category-overlay i {
-                font-size: 20px;
-            }
-            
-            .category-item span {
-                font-size: 12px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .categories-container {
-                grid-template-columns: repeat(4, 1fr);
-                gap: 8px;
-            }
-            
-            .quick-categories {
-                padding: 20px 0;
-            }
-        }
-
-        @media (max-width: 576px) {
-            .categories-container {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 6px;
-                padding: 0 10px;
-            }
-            
-            .category-item {
-                padding: 12px 8px;
-                min-width: 70px;
-            }
-            
-            .category-image {
-                width: 50px;
-                height: 50px;
-                margin-bottom: 8px;
-            }
-            
-            .category-overlay i {
-                font-size: 18px;
-            }
-            
-            .category-item span {
-                font-size: 11px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .categories-container {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 10px;
-            }
-            
-            .category-item {
-                padding: 15px 10px;
-            }
-        }
 
         /* Flipkart Style Text Content */
         .flipkart-text-content {
@@ -2620,9 +2410,8 @@ $csrfToken = generateCSRFToken();
         /* Full Width Header Main */
         .header-main {
             padding: 16px 20px !important;
-            display: grid !important;
-            grid-template-columns: auto 1fr auto !important;
-            gap: 30px !important;
+            display: flex !important;
+            justify-content: center !important;
             align-items: center !important;
             width: 100% !important;
             margin: 0 !important;
@@ -2663,51 +2452,19 @@ $csrfToken = generateCSRFToken();
         /* Responsive Full Width Header */
         @media (max-width: 768px) {
             .header-main {
-                grid-template-columns: 1fr !important;
-                gap: 20px !important;
                 padding: 16px 15px !important;
                 text-align: center !important;
             }
 
             .search-container {
-                order: 2 !important;
                 max-width: 100% !important;
-            }
-
-            .header-actions {
-                order: 3 !important;
-                justify-content: center !important;
-                flex-wrap: wrap !important;
-                gap: 15px !important;
-            }
-
-            .logo {
-                order: 1 !important;
-                justify-content: center !important;
+                width: 100% !important;
             }
         }
 
         @media (max-width: 480px) {
             .header-main {
                 padding: 12px 10px !important;
-                gap: 15px !important;
-            }
-
-            .header-actions {
-                flex-direction: column !important;
-                align-items: center !important;
-                gap: 10px !important;
-            }
-
-            .auth-buttons {
-                flex-direction: column !important;
-                width: 100% !important;
-                max-width: 200px !important;
-            }
-
-            .btn-signin, .btn-register {
-                width: 100% !important;
-                text-align: center !important;
             }
         }
 
@@ -2728,21 +2485,51 @@ $csrfToken = generateCSRFToken();
             backdrop-filter: blur(10px) !important;
         }
 
+        .search-container {
+            max-width: 600px !important;
+            width: 100% !important;
+        }
+
+        .search-form {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 18px;
+            z-index: 1;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 20px 14px 55px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .search-input:focus {
+            border-color: #7378D9;
+            box-shadow: 0 0 0 3px rgba(115, 120, 217, 0.1);
+        }
+
+        .search-input::placeholder {
+            color: #999;
+        }
+
         .logo-icon {
             background: linear-gradient(135deg, #58CC7E, #DFED7B) !important;
             color: #24145C !important;
         }
 
-        .search-button {
-            background: linear-gradient(135deg, #EF93F5, #7378D9) !important;
-            border: none !important;
-            box-shadow: 0 4px 15px rgba(239, 147, 245, 0.4) !important;
-        }
-
-        .search-button:hover {
-            background: linear-gradient(135deg, #7378D9, #EF93F5) !important;
-            transform: translateY(-2px) !important;
-        }
 
         .btn-register {
             background: linear-gradient(135deg, #F7B154, #EF93F5) !important;
@@ -3031,11 +2818,6 @@ $csrfToken = generateCSRFToken();
                 height: 40px !important;
             }
 
-            /* Mobile Quick Categories */
-            .categories-container {
-            justify-content: center;
-            gap: 10px;
-            }
 
             .category-item {
                 min-width: 70px;
@@ -3161,8 +2943,508 @@ $csrfToken = generateCSRFToken();
             }
         }
 
+        /* Mobile Navigation Styles */
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #EF93F5, #7378D9);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            padding: 8px;
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+
+        .mobile-menu-toggle:hover {
+            background: linear-gradient(135deg, #7378D9, #EF93F5);
+            transform: scale(1.05);
+        }
+
+        .hamburger-line {
+            width: 20px;
+            height: 2px;
+            background: white;
+            margin: 2px 0;
+            transition: all 0.3s ease;
+            border-radius: 1px;
+        }
+
+        .mobile-menu-toggle.active .hamburger-line:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .mobile-menu-toggle.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-menu-toggle.active .hamburger-line:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(247, 177, 84, 0.1));
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+        }
+
+        .mobile-nav.active {
+            left: 0;
+        }
+
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #7378D9, #EF93F5);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .mobile-nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .mobile-nav-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-nav-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .mobile-nav-content {
+            padding: 20px;
+        }
+
+        .mobile-search {
+            margin-bottom: 30px;
+        }
+
+        .mobile-search-form {
+            display: flex;
+            gap: 10px;
+            background: white;
+            border-radius: 25px;
+            padding: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-search-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 12px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            background: transparent;
+        }
+
+        .mobile-search-button {
+            background: linear-gradient(135deg, #EF93F5, #7378D9);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-search-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(239, 147, 245, 0.4);
+        }
+
+        .mobile-nav-links {
+            margin-bottom: 30px;
+        }
+
+        .mobile-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            background: white;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .mobile-nav-link:hover {
+            background: linear-gradient(135deg, #F7B154, #EF93F5);
+            color: white;
+            transform: translateX(10px);
+            box-shadow: 0 4px 20px rgba(247, 177, 84, 0.3);
+        }
+
+        .mobile-nav-link i {
+            font-size: 18px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .mobile-alibaba-nav {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .mobile-nav-section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #24145C;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 2px solid #F7B154;
+            padding-bottom: 10px;
+        }
+
+        .mobile-nav-section {
+            margin-bottom: 20px;
+        }
+
+        .mobile-nav-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .mobile-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            background: white;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-nav-item:hover {
+            background: linear-gradient(135deg, #F7B154, #EF93F5);
+            color: white;
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(247, 177, 84, 0.3);
+        }
+
+        .mobile-nav-item i {
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .mobile-categories {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .mobile-categories-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #24145C;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .mobile-categories-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .mobile-category-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .mobile-category-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(247, 177, 84, 0.2);
+            background: linear-gradient(135deg, #F7B154, #EF93F5);
+            color: white;
+        }
+
+        .mobile-category-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-category-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .mobile-category-item span {
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .mobile-nav-auth {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .mobile-auth-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .mobile-login, .mobile-profile {
+            background: linear-gradient(135deg, #58CC7E, #DFED7B);
+            color: #24145C;
+        }
+
+        .mobile-register {
+            background: linear-gradient(135deg, #EF93F5, #7378D9);
+            color: white;
+        }
+
+        .mobile-logout {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+        }
+
+        .mobile-auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-text {
+            display: inline;
+        }
+
+        .btn-text {
+            display: inline;
+        }
+
+        .desktop-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Flipkart-Style Mobile Header */
+        @media (max-width: 768px) {
+            /* Hide desktop header completely */
+            .header-top {
+                display: none;
+            }
+
+            .header-main {
+                display: none;
+            }
+
+            /* Mobile Header */
+            .flipkart-mobile-header {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 12px 16px;
+                background: linear-gradient(135deg, #F7B154, #EF93F5, #7378D9);
+                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                position: sticky;
+                top: 0;
+                z-index: 1000;
+            }
+
+            /* Hamburger Menu Button (Left) */
+            .flipkart-menu-btn {
+                background: none;
+                border: none;
+                color: white;
+                font-size: 24px;
+                cursor: pointer;
+                padding: 8px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.3s ease;
+                border-radius: 4px;
+            }
+
+            .flipkart-menu-btn:hover {
+                background: rgba(255, 255, 255, 0.2);
+            }
+
+            .flipkart-menu-btn i {
+                font-size: 20px;
+            }
+
+            .flipkart-logo {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                color: white;
+                text-decoration: none;
+                font-weight: 700;
+                font-size: 18px;
+            }
+
+            .flipkart-logo-icon {
+                width: 24px;
+                height: 24px;
+                background: linear-gradient(135deg, #58CC7E, #DFED7B);
+                border-radius: 4px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #24145C;
+                font-weight: 900;
+                font-size: 14px;
+            }
+
+            /* Blank Space */
+            .header-spacer {
+                flex: 1;
+            }
+
+            /* Login Button */
+            .mobile-login-btn {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                color: white;
+                text-decoration: none;
+                padding: 8px 12px;
+                background: rgba(255, 255, 255, 0.15);
+                border-radius: 6px;
+                font-size: 14px;
+                font-weight: 600;
+                transition: all 0.3s ease;
+            }
+
+            .mobile-login-btn:hover {
+                background: rgba(255, 255, 255, 0.25);
+            }
+
+            .mobile-login-btn i {
+                font-size: 16px;
+            }
+
+            .mobile-login-btn span {
+                font-size: 13px;
+            }
+
+            /* Cart Button */
+            .flipkart-cart-btn {
+                background: rgba(255, 255, 255, 0.15);
+                border: none;
+                color: white;
+                font-size: 20px;
+                cursor: pointer;
+                padding: 10px 12px;
+                border-radius: 6px;
+                position: relative;
+                display: flex;
+                align-items: center;
+                text-decoration: none;
+                transition: all 0.3s ease;
+            }
+
+            .flipkart-cart-btn:hover {
+                background: rgba(255, 255, 255, 0.25);
+            }
+
+            .flipkart-cart-count {
+                position: absolute;
+                top: -4px;
+                right: -4px;
+                background: #ff6161;
+                color: white;
+                border-radius: 50%;
+                width: 20px;
+                height: 20px;
+                font-size: 11px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: 700;
+                border: 2px solid white;
+            }
+
+        }
+
+        /* Desktop - Hide Flipkart Mobile Header */
+        @media (min-width: 769px) {
+            .flipkart-mobile-header {
+                display: none;
+            }
+        }
+
         /* Enhanced Mobile Responsive Styles */
         @media (max-width: 768px) {
+            /* Show mobile menu toggle */
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
+            /* Hide desktop info on mobile */
+            .desktop-info {
+                display: none;
+            }
+
             /* Header Mobile */
             .header-top {
                 padding: 8px 15px;
@@ -3172,17 +3454,6 @@ $csrfToken = generateCSRFToken();
             
             .header-main {
                 padding: 15px;
-                grid-template-columns: 1fr;
-                gap: 15px;
-            }
-            
-            .logo {
-                justify-self: center;
-                margin-bottom: 15px;
-            }
-            
-            .logo h1 {
-                font-size: 24px;
             }
             
             .search-container {
@@ -3192,12 +3463,12 @@ $csrfToken = generateCSRFToken();
             
             .search-input {
                 font-size: 14px;
-                padding: 12px 15px;
+                padding: 12px 15px 12px 50px;
             }
             
-            .search-button {
-                padding: 12px 20px;
-                font-size: 14px;
+            .search-icon {
+                font-size: 16px;
+                left: 15px;
             }
             
             .header-actions {
@@ -3216,10 +3487,6 @@ $csrfToken = generateCSRFToken();
                 padding: 20px 15px;
             }
             
-            .categories-container {
-                grid-template-columns: repeat(4, 1fr);
-                gap: 10px;
-            }
             
             .category-item {
                 padding: 15px 8px;
@@ -3419,18 +3686,14 @@ $csrfToken = generateCSRFToken();
                 padding: 10px;
             }
             
-            .logo h1 {
-                font-size: 20px;
-            }
-            
             .search-input {
                 font-size: 13px;
-                padding: 10px 12px;
+                padding: 10px 12px 10px 45px;
             }
             
-            .search-button {
-                padding: 10px 15px;
-                font-size: 13px;
+            .search-icon {
+                font-size: 14px;
+                left: 12px;
             }
             
             .btn-primary, .btn-outline {
@@ -3438,11 +3701,6 @@ $csrfToken = generateCSRFToken();
                 font-size: 13px;
             }
             
-            /* Categories Extra Small */
-            .categories-container {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 8px;
-            }
             
             .category-item {
                 padding: 12px 6px;

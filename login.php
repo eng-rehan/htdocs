@@ -180,8 +180,13 @@ $csrfToken = generateCSRFToken();
                         <input type="hidden" name="email" id="password_email">
                         
                         <div class="form-group">
-                            <input type="password" name="password" class="form-input" 
-                                   placeholder="Enter your password" required>
+                            <div class="password-group">
+                                <input type="password" name="password" class="form-input" id="password-input"
+                                       placeholder="Enter your password" required>
+                                <button type="button" class="password-toggle" onclick="togglePassword()">
+                                    <i class="fas fa-eye" id="password-icon"></i>
+                                </button>
+                            </div>
                         </div>
 
                         <div class="form-options">
@@ -446,6 +451,50 @@ $csrfToken = generateCSRFToken();
                 grid-template-columns: 1fr;
             }
         }
+
+        /* Password Group Styles */
+        .password-group {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .password-group .form-input {
+            padding-right: 50px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .password-toggle:hover {
+            background: rgba(0, 0, 0, 0.05);
+            color: #333;
+        }
+
+        .password-toggle:focus {
+            outline: none;
+            background: rgba(0, 123, 255, 0.1);
+            color: #007bff;
+        }
+
+        .password-toggle i {
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
     </style>
 
     <script>
@@ -472,6 +521,20 @@ $csrfToken = generateCSRFToken();
         document.querySelector('.qr-signin').addEventListener('click', function() {
             alert('QR code signin would be implemented here');
         });
+
+        // Password toggle functionality
+        function togglePassword() {
+            const passwordInput = document.getElementById('password-input');
+            const passwordIcon = document.getElementById('password-icon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                passwordIcon.className = 'fas fa-eye-slash';
+            } else {
+                passwordInput.type = 'password';
+                passwordIcon.className = 'fas fa-eye';
+            }
+        }
     </script>
 </body>
 </html>
