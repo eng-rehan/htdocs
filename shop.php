@@ -211,33 +211,40 @@ $csrfToken = generateCSRFToken();
         // Price filter functions removed - no sidebar
     </script>
 
-    <!-- Flipkart-Style Mobile Header -->
+    <!-- Mobile Header -->
     <div class="flipkart-mobile-header">
+        <!-- Hamburger Menu (Left) -->
+        <button class="flipkart-menu-btn" id="flipkartMobileMenuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <!-- Logo -->
         <a href="index.php" class="flipkart-logo">
             <div class="flipkart-logo-icon">A</div>
-            Alibaba
+            <span class="logo-text">Alibaba</span>
         </a>
         
-        <div class="flipkart-search-container">
-            <form action="shop.php" method="GET">
-                <input type="text" name="search" class="flipkart-search-bar" 
-                       placeholder="Search for products, brands and more"
-                       value="<?php echo htmlspecialchars($search); ?>">
-                <button type="submit" class="flipkart-search-btn">
-                    <i class="fas fa-search"></i>
-                </button>
-            </form>
-        </div>
+        <!-- Blank Space (flex-grow) -->
+        <div class="header-spacer"></div>
         
-        <div class="flipkart-header-actions">
-            <button class="flipkart-cart-btn">
-                <i class="fas fa-shopping-cart"></i>
-                <span class="flipkart-cart-count">0</span>
-            </button>
-            <button class="flipkart-menu-btn" id="flipkartMobileMenuToggle">
-                <i class="fas fa-bars"></i>
-            </button>
-        </div>
+        <!-- Login Icon with Text -->
+        <?php if (isLoggedIn()): ?>
+            <a href="profile.php" class="mobile-login-btn">
+                <i class="fas fa-user"></i>
+                <span>Account</span>
+            </a>
+        <?php else: ?>
+            <a href="login.php" class="mobile-login-btn">
+                <i class="fas fa-sign-in-alt"></i>
+                <span>Login</span>
+            </a>
+        <?php endif; ?>
+        
+        <!-- Cart Icon -->
+        <a href="cart.php" class="flipkart-cart-btn">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="flipkart-cart-count">0</span>
+        </a>
     </div>
 
     <!-- Header -->
@@ -246,87 +253,30 @@ $csrfToken = generateCSRFToken();
         <div class="header-top">
             <div class="container">
                 <div class="header-top-left">
-                    <span>Welcome to Alibaba Clone</span>
+                    <span>🛍️ Welcome to Alibaba</span>
                     <span>|</span>
-                    <span>Global B2B sourcing platform</span>
+                    <span>Your favorite online shopping destination</span>
                 </div>
                 <div class="header-top-right">
-                    <span>Help Center</span>
+                    <a href="#">Help Center</a>
                     <span>|</span>
-                    <span>Contact Us</span>
+                    <a href="#">Track Your Order</a>
+                    <span>|</span>
+                    <a href="#">Contact Us</a>
                 </div>
             </div>
         </div>
 
         <!-- Main Header -->
         <div class="header-main">
-            <div class="container">
-                <!-- Mobile Menu Toggle -->
-                <button class="mobile-menu-toggle" id="mobileMenuToggle">
-                    <span class="hamburger-line"></span>
-                    <span class="hamburger-line"></span>
-                    <span class="hamburger-line"></span>
-                </button>
-
-                <!-- Logo -->
-                <a href="index.php" class="logo">
-                    <div class="logo-icon">A</div>
-                    Alibaba Clone
-                </a>
-
-                <!-- Search Bar -->
-                <div class="search-container">
-                    <form class="search-form" action="shop.php" method="GET">
-                        <input type="text" name="search" class="search-input" 
-                               placeholder="Search for products, brands, and more..." 
-                               value="<?php echo htmlspecialchars($search); ?>"
-                               autocomplete="off"
-                               id="searchInput">
-                        <button type="submit" class="search-button">
-                            <i class="fas fa-search"></i>
-                            <span class="search-text">Search</span>
-                        </button>
-                    </form>
-                </div>
-
-                <!-- Header Actions -->
-                <div class="header-actions">
-                    <div class="desktop-info">
-                        <div class="delivery-info">
-                            <i class="fas fa-flag"></i>
-                            <span>Deliver to: IN</span>
-                        </div>
-                        <div class="language-selector">
-                            <i class="fas fa-globe"></i>
-                            <span>English-INR</span>
-                        </div>
-                        <div class="header-icons">
-                            <i class="fas fa-shopping-cart header-icon"></i>
-                            <i class="fas fa-heart header-icon"></i>
-                        </div>
-                    </div>
-                    <div class="auth-buttons">
-                        <?php if (isLoggedIn()): ?>
-                            <a href="profile.php" class="btn-signin">
-                                <i class="fas fa-user"></i>
-                                <span class="btn-text">My Account</span>
-                            </a>
-                            <a href="logout.php" class="btn-signin">
-                                <i class="fas fa-sign-out-alt"></i>
-                                <span class="btn-text">Logout</span>
-                            </a>
-                        <?php else: ?>
-                            <a href="login.php" class="btn-signin">
-                                <i class="fas fa-sign-in-alt"></i>
-                                <span class="btn-text">Sign in</span>
-                            </a>
-                            <a href="register.php" class="btn-register">
-                                <i class="fas fa-user-plus"></i>
-                                <span class="btn-text">Create account</span>
-                            </a>
-                        <?php endif; ?>
-                    </div>
-                </div>
+            <!-- Search Bar -->
+            <div class="search-container">
+                <form class="search-form" action="shop.php" method="GET">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" name="search" class="search-input" 
+                           placeholder="Search for products, suppliers, manufacturers..."
+                           value="<?php echo htmlspecialchars($search); ?>">
+                </form>
             </div>
         </div>
 
@@ -335,7 +285,7 @@ $csrfToken = generateCSRFToken();
             <div class="mobile-nav-header">
                 <div class="mobile-nav-logo">
                     <div class="logo-icon">A</div>
-                    Alibaba Clone
+                    Alibaba
                 </div>
                 <button class="mobile-nav-close" id="mobileNavClose">
                     <i class="fas fa-times"></i>
@@ -346,7 +296,8 @@ $csrfToken = generateCSRFToken();
                 <div class="mobile-search">
                     <form class="mobile-search-form" action="shop.php" method="GET">
                         <input type="text" name="search" class="mobile-search-input" 
-                               placeholder="Search products..." value="<?php echo htmlspecialchars($search); ?>">
+                               placeholder="Search products..."
+                               value="<?php echo htmlspecialchars($search); ?>">
                         <button type="submit" class="mobile-search-button">
                             <i class="fas fa-search"></i>
                         </button>
@@ -360,7 +311,7 @@ $csrfToken = generateCSRFToken();
                     </a>
                     <a href="shop.php" class="mobile-nav-link">
                         <i class="fas fa-shopping-bag"></i>
-                        All Products
+                        Shop
                     </a>
                 </div>
                 
@@ -487,27 +438,6 @@ $csrfToken = generateCSRFToken();
                 </div>
             </div>
         </div>
-
-        <!-- Navigation -->
-        <nav class="navbar">
-            <div class="container">
-                <div class="nav-left">
-                    <a href="shop.php" class="nav-item">
-                        <i class="fas fa-bars"></i>
-                        All categories
-                    </a>
-                    <a href="shop.php" class="nav-item">Featured selections</a>
-                    <a href="#" class="nav-item">Order protections</a>
-                </div>
-                <div class="nav-right">
-                    <a href="#" class="nav-item">AI sourcing agent</a>
-                    <a href="#" class="nav-item">Buyer Central</a>
-                    <a href="#" class="nav-item">Help Center</a>
-                    <a href="#" class="nav-item">App & extension</a>
-                    <a href="#" class="nav-item">Become a supplier</a>
-                </div>
-            </div>
-        </nav>
     </header>
 
     <!-- Alert Messages -->
@@ -551,66 +481,12 @@ $csrfToken = generateCSRFToken();
     <?php endif; ?>
 
     <!-- Main Content -->
-    <main class="main-content">
-        <div class="container" style="max-width: none !important; width: 100% !important;">
-            <!-- Breadcrumb -->
-            <div class="breadcrumb">
-                <a href="index.php">Home</a>
-                <span> > </span>
-                <a href="shop.php">Shop</a>
-                <?php if (!empty($search)): ?>
-                    <span> > </span>
-                    <span>Search results for "<?php echo htmlspecialchars($search); ?>"</span>
-                <?php endif; ?>
-                <?php if (!empty($category)): ?>
-                    <span> > </span>
-                    <span><?php echo htmlspecialchars($category); ?></span>
-                <?php endif; ?>
-            </div>
+    <main class="main-content" style="width: 100%; margin: 0; padding: 0;">
+        <!-- Content Layout -->
+        <div class="content-layout">
 
-            <!-- Promotional Banner -->
-            <div class="promo-banner">
-                <div class="promo-left">
-                    <i class="fas fa-truck"></i>
-                    <span>FREE shipping on your first order</span>
-                </div>
-                <div class="promo-right">
-                    <a href="login.php">Sign in</a> >
-                </div>
-            </div>
-
-            <!-- Content Layout -->
-            <div class="content-layout">
-
-                <!-- Main Content -->
-                <div class="content-main">
-                    <!-- Sort and View Options -->
-                    <div class="sort-options">
-                        <div class="sort-left">
-                            <span>Showing <?php echo number_format($totalProducts); ?>+ products from global suppliers</span>
-                            <?php if (!empty($search)): ?>
-                                <span>for "<?php echo htmlspecialchars($search); ?>"</span>
-                            <?php endif; ?>
-                        </div>
-                        <div class="sort-right">
-                            <select class="sort-select">
-                                <option>Sort by relevance</option>
-                                <option>Price: Low to High</option>
-                                <option>Price: High to Low</option>
-                                <option>Newest</option>
-                                <option>Most Popular</option>
-                            </select>
-                            <div class="view-toggle">
-                                <button class="view-btn active" onclick="toggleView('grid')" id="grid-view-btn">
-                                    <i class="fas fa-th"></i>
-                                </button>
-                                <button class="view-btn" onclick="toggleView('list')" id="list-view-btn">
-                                    <i class="fas fa-list"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
+            <!-- Main Content -->
+            <div class="content-main">
                     <!-- Amazon-style Promotional Sections -->
                     <div class="promotional-sections">
                         <!-- Main Promotional Grid (2x2) -->
@@ -1023,7 +899,6 @@ $csrfToken = generateCSRFToken();
                     <?php endif; ?>
                 </div>
             </div>
-        </div>
     </main>
 
     <!-- Footer -->
@@ -1103,7 +978,6 @@ $csrfToken = generateCSRFToken();
     <script>
         // Mobile Navigation Functionality
         document.addEventListener('DOMContentLoaded', function() {
-            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
             const mobileNav = document.getElementById('mobileNav');
             const mobileNavClose = document.getElementById('mobileNavClose');
             
@@ -1111,40 +985,36 @@ $csrfToken = generateCSRFToken();
             const flipkartMenuToggle = document.getElementById('flipkartMobileMenuToggle');
             
             // Flipkart mobile menu functionality
-            flipkartMenuToggle.addEventListener('click', function() {
-                mobileNav.classList.add('active');
-                document.body.style.overflow = 'hidden';
-            });
-
-            // Toggle mobile menu
-            mobileMenuToggle.addEventListener('click', function() {
-                mobileNav.classList.add('active');
-                mobileMenuToggle.classList.add('active');
-                document.body.style.overflow = 'hidden';
-            });
+            if (flipkartMenuToggle) {
+                flipkartMenuToggle.addEventListener('click', function() {
+                    mobileNav.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            }
 
             // Close mobile menu
-            mobileNavClose.addEventListener('click', function() {
-                mobileNav.classList.remove('active');
-                mobileMenuToggle.classList.remove('active');
-                document.body.style.overflow = 'auto';
-            });
+            if (mobileNavClose) {
+                mobileNavClose.addEventListener('click', function() {
+                    mobileNav.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                });
+            }
 
             // Close mobile menu when clicking outside
-            mobileNav.addEventListener('click', function(e) {
-                if (e.target === mobileNav) {
-                    mobileNav.classList.remove('active');
-                    mobileMenuToggle.classList.remove('active');
-                    document.body.style.overflow = 'auto';
-                }
-            });
+            if (mobileNav) {
+                mobileNav.addEventListener('click', function(e) {
+                    if (e.target === mobileNav) {
+                        mobileNav.classList.remove('active');
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+            }
 
             // Close mobile menu when clicking on nav links
             const mobileNavLinks = document.querySelectorAll('.mobile-nav-link, .mobile-auth-btn, .mobile-category-item, .mobile-nav-item');
             mobileNavLinks.forEach(link => {
                 link.addEventListener('click', function() {
                     mobileNav.classList.remove('active');
-                    mobileMenuToggle.classList.remove('active');
                     document.body.style.overflow = 'auto';
                 });
             });
@@ -1153,7 +1023,6 @@ $csrfToken = generateCSRFToken();
             window.addEventListener('resize', function() {
                 if (window.innerWidth > 768) {
                     mobileNav.classList.remove('active');
-                    mobileMenuToggle.classList.remove('active');
                     document.body.style.overflow = 'auto';
                 }
             });
@@ -1738,6 +1607,9 @@ $csrfToken = generateCSRFToken();
         /* Amazon-style Promotional Sections */
         .promotional-sections {
             margin-bottom: 40px;
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 0 20px;
         }
 
         .promo-grid {
@@ -1745,6 +1617,8 @@ $csrfToken = generateCSRFToken();
             grid-template-columns: repeat(2, 1fr);
             gap: 20px;
             margin-bottom: 30px;
+            width: 100% !important;
+            max-width: 100% !important;
         }
 
         .promo-section {
@@ -1753,6 +1627,8 @@ $csrfToken = generateCSRFToken();
             box-shadow: 0 4px 20px rgba(0,0,0,0.08);
             overflow: hidden;
             transition: transform 0.3s ease;
+            width: 100% !important;
+            max-width: 100% !important;
         }
 
         .promo-section:hover {
@@ -2006,15 +1882,16 @@ $csrfToken = generateCSRFToken();
             border-radius: 8px;
             padding: 20px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-            width: 100%;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 20px;
         }
 
         #products-container {
             display: grid !important;
             grid-template-columns: repeat(3, 1fr) !important;
-            gap: 15px !important;
+            gap: 20px !important;
             width: 100% !important;
-            max-width: none !important;
         }
 
         /* List View Styles */
@@ -2202,6 +2079,14 @@ $csrfToken = generateCSRFToken();
         }
 
         @media (max-width: 768px) {
+            .promotional-sections {
+                padding: 0 15px;
+            }
+            
+            .all-products-section {
+                margin: 0 15px;
+            }
+            
             .promo-header {
                 padding: 15px 15px 0 15px;
             }
@@ -2410,12 +2295,17 @@ $csrfToken = generateCSRFToken();
         /* Content Layout - Full Width without Sidebar */
         .content-layout {
             display: block;
-            width: 100%;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
         }
 
         .content-main {
-            width: 100%;
-            max-width: none;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
         }
 
         /* Product Action Buttons */
@@ -2829,7 +2719,7 @@ $csrfToken = generateCSRFToken();
                 align-items: center;
                 justify-content: space-between;
                 padding: 12px 16px;
-                background: linear-gradient(135deg, #007bff, #0056b3);
+                background: linear-gradient(135deg, #F7B154, #EF93F5, #7378D9);
                 box-shadow: 0 2px 4px rgba(0,0,0,0.1);
                 position: sticky;
                 top: 0;
@@ -3077,26 +2967,10 @@ $csrfToken = generateCSRFToken();
                 padding: 15px;
             }
             
-            /* Sort Options Mobile */
-            .sort-options {
-                flex-direction: column;
-                gap: 15px;
-                padding: 15px;
-            }
-            
-            .sort-left span {
-                font-size: 14px;
-            }
-            
-            .view-toggle {
-                justify-self: center;
-            }
-            
             /* Product Grid Mobile */
             #products-container {
                 grid-template-columns: repeat(2, 1fr) !important;
                 gap: 10px !important;
-                padding: 0 15px;
             }
             
             .product-card {
@@ -3155,6 +3029,14 @@ $csrfToken = generateCSRFToken();
 
         @media (max-width: 480px) {
             /* Extra Small Mobile */
+            .promotional-sections {
+                padding: 0 10px;
+            }
+            
+            .all-products-section {
+                margin: 0 10px;
+            }
+            
             .header-main {
                 padding: 8px 10px;
             }
@@ -3182,7 +3064,6 @@ $csrfToken = generateCSRFToken();
             #products-container {
                 grid-template-columns: 1fr !important;
                 gap: 15px !important;
-                padding: 0 10px;
             }
             
             .product-card {

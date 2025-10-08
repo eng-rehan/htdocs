@@ -75,233 +75,7 @@ $csrfToken = generateCSRFToken();
         });
     </script>
 
-    <!-- Mobile Header -->
-    <div class="flipkart-mobile-header">
-        <!-- Hamburger Menu (Left) -->
-        <button class="flipkart-menu-btn" id="flipkartMobileMenuToggle">
-            <i class="fas fa-bars"></i>
-        </button>
-        
-        <!-- Logo -->
-        <a href="index.php" class="flipkart-logo">
-            <div class="flipkart-logo-icon">A</div>
-            <span class="logo-text">Alibaba</span>
-        </a>
-        
-        <!-- Blank Space (flex-grow) -->
-        <div class="header-spacer"></div>
-        
-        <!-- Login Icon with Text -->
-        <?php if (isLoggedIn()): ?>
-            <a href="profile.php" class="mobile-login-btn">
-                <i class="fas fa-user"></i>
-                <span>Account</span>
-            </a>
-        <?php else: ?>
-            <a href="login.php" class="mobile-login-btn">
-                <i class="fas fa-sign-in-alt"></i>
-                <span>Login</span>
-            </a>
-        <?php endif; ?>
-        
-        <!-- Cart Icon -->
-        <a href="cart.php" class="flipkart-cart-btn">
-            <i class="fas fa-shopping-cart"></i>
-            <span class="flipkart-cart-count">0</span>
-        </a>
-    </div>
-
-    <!-- Header -->
-    <header class="header">
-        <!-- Top Header -->
-        <div class="header-top">
-            <div class="container">
-                <div class="header-top-left">
-                    <span>🛍️ Welcome to <?php echo SITE_NAME; ?></span>
-                    <span>|</span>
-                    <span>Your favorite online shopping destination</span>
-                </div>
-                <div class="header-top-right">
-                    <a href="#">Help Center</a>
-                    <span>|</span>
-                    <a href="#">Track Your Order</a>
-                    <span>|</span>
-                    <a href="#">Contact Us</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Main Header -->
-        <div class="header-main">
-            <!-- Search Bar -->
-            <div class="search-container">
-                <form class="search-form" action="shop.php" method="GET">
-                    <i class="fas fa-search search-icon"></i>
-                    <input type="text" name="search" class="search-input" 
-                           placeholder="Search for products, suppliers, manufacturers...">
-                </form>
-            </div>
-        </div>
-
-        <!-- Mobile Navigation Menu -->
-        <div class="mobile-nav" id="mobileNav">
-            <div class="mobile-nav-header">
-                <div class="mobile-nav-logo">
-                    <div class="logo-icon">A</div>
-                    <?php echo SITE_NAME; ?>
-                </div>
-                <button class="mobile-nav-close" id="mobileNavClose">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            
-            <div class="mobile-nav-content">
-                <div class="mobile-search">
-                    <form class="mobile-search-form" action="shop.php" method="GET">
-                        <input type="text" name="search" class="mobile-search-input" 
-                               placeholder="Search products...">
-                        <button type="submit" class="mobile-search-button">
-                            <i class="fas fa-search"></i>
-                        </button>
-                    </form>
-                </div>
-                
-                <div class="mobile-nav-links">
-                    <a href="index.php" class="mobile-nav-link">
-                        <i class="fas fa-home"></i>
-                        Home
-                    </a>
-                    <a href="shop.php" class="mobile-nav-link">
-                        <i class="fas fa-shopping-bag"></i>
-                        Shop
-                    </a>
-                </div>
-                
-                <!-- Alibaba-style Navigation Menu -->
-                <div class="mobile-alibaba-nav">
-                    <h3 class="mobile-nav-section-title">Navigation</h3>
-                    <div class="mobile-nav-section">
-                        <a href="#" class="mobile-nav-item">
-                            <i class="fas fa-th-large"></i>
-                            All categories
-                        </a>
-                        <a href="#" class="mobile-nav-item">
-                            <i class="fas fa-star"></i>
-                            Featured selections
-                        </a>
-                    </div>
-                    
-                    <div class="mobile-nav-section">
-                        <a href="#" class="mobile-nav-item">
-                            <i class="fas fa-shield-alt"></i>
-                            Order protections
-                        </a>
-                        <a href="#" class="mobile-nav-item">
-                            <i class="fas fa-robot"></i>
-                            AI sourcing agent
-                        </a>
-                        <a href="#" class="mobile-nav-item">
-                            <i class="fas fa-user-tie"></i>
-                            Buyer Central
-                        </a>
-                    </div>
-                    
-                    <div class="mobile-nav-section">
-                        <a href="#" class="mobile-nav-item">
-                            <i class="fas fa-mobile-alt"></i>
-                            App & extension
-                        </a>
-                        <a href="#" class="mobile-nav-item">
-                            <i class="fas fa-store"></i>
-                            Become a supplier
-                        </a>
-                        <a href="#" class="mobile-nav-item">
-                            <i class="fas fa-question-circle"></i>
-                            Help Center
-                        </a>
-                    </div>
-                </div>
-                
-                <!-- Mobile Categories -->
-                <div class="mobile-categories">
-                    <h3 class="mobile-categories-title">Categories</h3>
-                    <div class="mobile-categories-grid">
-                        <a href="shop.php?category=electronics" class="mobile-category-item">
-                            <div class="mobile-category-image">
-                                <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Electronics">
-                            </div>
-                            <span>Electronics</span>
-                        </a>
-                        <a href="shop.php?category=fashion" class="mobile-category-item">
-                            <div class="mobile-category-image">
-                                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Fashion">
-                            </div>
-                            <span>Fashion</span>
-                        </a>
-                        <a href="shop.php?category=home-garden" class="mobile-category-item">
-                            <div class="mobile-category-image">
-                                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Home & Garden">
-                            </div>
-                            <span>Home & Garden</span>
-                        </a>
-                        <a href="shop.php?category=sports-fitness" class="mobile-category-item">
-                            <div class="mobile-category-image">
-                                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Sports & Fitness">
-                            </div>
-                            <span>Sports & Fitness</span>
-                        </a>
-                        <a href="shop.php?category=beauty-care" class="mobile-category-item">
-                            <div class="mobile-category-image">
-                                <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Beauty & Care">
-                            </div>
-                            <span>Beauty & Care</span>
-                        </a>
-                        <a href="shop.php?category=books-media" class="mobile-category-item">
-                            <div class="mobile-category-image">
-                                <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Books & Media">
-                            </div>
-                            <span>Books & Media</span>
-                        </a>
-                        <a href="shop.php?category=automotive" class="mobile-category-item">
-                            <div class="mobile-category-image">
-                                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Automotive">
-                            </div>
-                            <span>Automotive</span>
-                        </a>
-                        <a href="shop.php?category=grocery" class="mobile-category-item">
-                            <div class="mobile-category-image">
-                                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Grocery">
-                            </div>
-                            <span>Grocery</span>
-                        </a>
-                    </div>
-                </div>
-                
-                <div class="mobile-nav-auth">
-                    <?php if (isLoggedIn()): ?>
-                        <a href="profile.php" class="mobile-auth-btn mobile-profile">
-                            <i class="fas fa-user"></i>
-                            My Account
-                        </a>
-                        <a href="logout.php" class="mobile-auth-btn mobile-logout">
-                            <i class="fas fa-sign-out-alt"></i>
-                            Logout
-                        </a>
-                    <?php else: ?>
-                        <a href="login.php" class="mobile-auth-btn mobile-login">
-                            <i class="fas fa-sign-in-alt"></i>
-                            Sign In
-                        </a>
-                        <a href="register.php" class="mobile-auth-btn mobile-register">
-                            <i class="fas fa-user-plus"></i>
-                            Create Account
-                        </a>
-                    <?php endif; ?>
-                </div>
-            </div>
-        </div>
-    </header>
-
+    <?php include 'includes/header.php'; ?>
 
     <!-- Image Slider -->
     <section class="image-slider">
@@ -349,8 +123,8 @@ $csrfToken = generateCSRFToken();
                 </div>
             </div>
 
-            <!-- Slider Navigation -->
-            <div class="slider-nav">
+            <!-- Slider Navigation (Hidden) -->
+            <div class="slider-nav" style="display: none;">
                 <button class="nav-btn prev-btn" onclick="changeSlide(-1)">
                     <i class="fas fa-chevron-left"></i>
                 </button>
@@ -1366,14 +1140,14 @@ $csrfToken = generateCSRFToken();
             changeSlide(1);
         }
 
-        // Start auto-slide (Flipkart style - faster)
-        let slideInterval = setInterval(autoSlide, 3000);
+        // Start auto-slide (1 slide per 2 seconds - 2000ms interval)
+        let slideInterval = setInterval(autoSlide, 2000);
 
         // Pause auto-slide on hover
         const sliderContainer = document.querySelector('.slider-container');
         sliderContainer.addEventListener('mouseenter', () => clearInterval(slideInterval));
         sliderContainer.addEventListener('mouseleave', () => {
-            slideInterval = setInterval(autoSlide, 5000);
+            slideInterval = setInterval(autoSlide, 2000);
         });
 
         document.addEventListener('DOMContentLoaded', animateFloatingCards);
@@ -2146,6 +1920,104 @@ $csrfToken = generateCSRFToken();
                 flex-direction: column;
                 align-items: center;
             }
+        }
+
+        /* Categories Showcase Section */
+        .categories-showcase {
+            background: #f8f9fa;
+            padding: 20px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .categories-showcase-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            overflow-x: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #7378D9 #f1f1f1;
+        }
+
+        .categories-showcase-container::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .categories-showcase-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .categories-showcase-container::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #EF93F5, #7378D9);
+            border-radius: 10px;
+        }
+
+        .categories-showcase-container::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #7378D9, #EF93F5);
+        }
+
+        .categories-showcase-grid {
+            display: flex;
+            gap: 15px;
+            padding: 5px 0;
+            overflow-x: visible;
+        }
+
+        .category-showcase-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 15px;
+            background: white;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+            min-width: 120px;
+            flex-shrink: 0;
+        }
+
+        .category-showcase-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(115, 120, 217, 0.2);
+            background: linear-gradient(135deg, rgba(247, 177, 84, 0.1), rgba(239, 147, 245, 0.1));
+        }
+
+        .category-showcase-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #F7B154, #EF93F5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .category-showcase-item:hover .category-showcase-icon {
+            transform: scale(1.1) rotate(5deg);
+            background: linear-gradient(135deg, #EF93F5, #7378D9);
+        }
+
+        .category-showcase-icon i {
+            font-size: 28px;
+            color: white;
+        }
+
+        .category-showcase-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            text-align: center;
+            line-height: 1.4;
+            transition: all 0.3s ease;
+        }
+
+        .category-showcase-item:hover .category-showcase-name {
+            color: #7378D9;
         }
 
         /* Image Slider Styles */
@@ -3506,10 +3378,42 @@ $csrfToken = generateCSRFToken();
                 font-size: 11px;
             }
             
+            /* Categories Showcase Mobile */
+            .categories-showcase {
+                padding: 15px 0;
+            }
+
+            .categories-showcase-container {
+                padding: 0 15px;
+            }
+
+            .categories-showcase-grid {
+                gap: 10px;
+            }
+
+            .category-showcase-item {
+                padding: 15px 10px;
+                min-width: 100px;
+            }
+
+            .category-showcase-icon {
+                width: 50px;
+                height: 50px;
+                margin-bottom: 10px;
+            }
+
+            .category-showcase-icon i {
+                font-size: 24px;
+            }
+
+            .category-showcase-name {
+                font-size: 12px;
+            }
+
             /* Image Slider Mobile */
             .image-slider {
-                height: 200px;
-                margin: 15px 0;
+                height: 250px;
+                margin: 0;
             }
             
             .slide-content {
@@ -3685,6 +3589,38 @@ $csrfToken = generateCSRFToken();
             .header-main {
                 padding: 10px;
             }
+
+            /* Categories Showcase Extra Small Mobile */
+            .categories-showcase {
+                padding: 12px 0;
+            }
+
+            .categories-showcase-container {
+                padding: 0 10px;
+            }
+
+            .categories-showcase-grid {
+                gap: 8px;
+            }
+
+            .category-showcase-item {
+                padding: 12px 8px;
+                min-width: 90px;
+            }
+
+            .category-showcase-icon {
+                width: 45px;
+                height: 45px;
+                margin-bottom: 8px;
+            }
+
+            .category-showcase-icon i {
+                font-size: 20px;
+            }
+
+            .category-showcase-name {
+                font-size: 11px;
+            }
             
             .search-input {
                 font-size: 13px;
@@ -3822,6 +3758,32 @@ $csrfToken = generateCSRFToken();
             
             .footer-link {
                 font-size: 11px;
+            }
+
+            /* Image Slider Extra Small Mobile */
+            .image-slider {
+                height: 200px;
+            }
+
+            .slide-content {
+                padding: 15px;
+            }
+
+            .slide-content h2 {
+                font-size: 16px;
+                margin-bottom: 6px;
+            }
+
+            .slide-content p {
+                font-size: 12px;
+                margin-bottom: 12px;
+            }
+
+            .slide-btn {
+                padding: 8px 14px;
+                font-size: 11px;
+                min-width: 100px;
+                height: 32px;
             }
 
             /* Product Actions Extra Small Mobile */
