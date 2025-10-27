@@ -269,14 +269,45 @@ $csrfToken = generateCSRFToken();
 
         <!-- Main Header -->
         <div class="header-main">
-            <!-- Search Bar -->
-            <div class="search-container">
-                <form class="search-form" action="shop.php" method="GET">
-                    <i class="fas fa-search search-icon"></i>
-                    <input type="text" name="search" class="search-input" 
-                           placeholder="Search for products, suppliers, manufacturers..."
-                           value="<?php echo htmlspecialchars($search); ?>">
-                </form>
+            <div class="container">
+                <!-- Logo -->
+                <a href="index.php" class="logo">
+                    <div class="logo-icon">A</div>
+                    <span><?php echo SITE_NAME; ?></span>
+                </a>
+                
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <form class="search-form" action="shop.php" method="GET">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" name="search" class="search-input" 
+                               placeholder="Search for products, suppliers, manufacturers..."
+                               value="<?php echo htmlspecialchars($search); ?>">
+                    </form>
+                </div>
+                
+                <!-- Header Actions -->
+                <div class="header-actions">
+                    <!-- Cart Icon -->
+                    <a href="cart.php" class="header-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                        <span class="cart-text">Cart</span>
+                    </a>
+                    
+                    <!-- User Account -->
+                    <?php if (isLoggedIn()): ?>
+                        <a href="profile.php" class="header-account">
+                            <i class="fas fa-user"></i>
+                            <span>Account</span>
+                        </a>
+                    <?php else: ?>
+                        <a href="login.php" class="header-account">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span>Sign In</span>
+                        </a>
+                    <?php endif; ?>
+                </div>
             </div>
         </div>
 
@@ -2878,9 +2909,28 @@ $csrfToken = generateCSRFToken();
                 margin: 0;
             }
             
+            .search-form {
+                display: flex;
+                align-items: center;
+                background: #fff;
+                border: 2px solid #ff6600;
+                border-radius: 25px;
+                overflow: hidden;
+                padding: 0 15px;
+            }
+
+            .search-icon {
+                color: #ff6600;
+                font-size: 16px;
+                margin-right: 10px;
+            }
+
             .search-input {
                 font-size: 14px;
-                padding: 12px 15px;
+                padding: 12px 0;
+                border: none;
+                outline: none;
+                flex: 1;
             }
             
             .search-button {
@@ -3047,7 +3097,7 @@ $csrfToken = generateCSRFToken();
             
             .search-input {
                 font-size: 13px;
-                padding: 10px 12px;
+                padding: 10px 0;
             }
             
             .search-button {

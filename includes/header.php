@@ -50,19 +50,72 @@
                     <a href="#">Track Your Order</a>
                     <span>|</span>
                     <a href="#">Contact Us</a>
+                    <span>|</span>
+                    <?php if (isLoggedIn()): ?>
+                        <a href="profile.php" class="desktop-auth-link">
+                            <i class="fas fa-user"></i>
+                            My Account
+                        </a>
+                        <span>|</span>
+                        <a href="logout.php" class="desktop-auth-link">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </a>
+                    <?php else: ?>
+                        <a href="login.php" class="desktop-auth-link">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Sign In
+                        </a>
+                        <span>|</span>
+                        <a href="register.php" class="desktop-auth-link">
+                            <i class="fas fa-user-plus"></i>
+                            Register
+                        </a>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
 
         <!-- Main Header -->
         <div class="header-main">
-            <!-- Search Bar -->
-            <div class="search-container">
-                <form class="search-form" action="shop.php" method="GET">
-                    <i class="fas fa-search search-icon"></i>
-                    <input type="text" name="search" class="search-input" 
-                           placeholder="Search for products, suppliers, manufacturers...">
-                </form>
+            <div class="container">
+                <!-- Logo -->
+                <a href="index.php" class="logo">
+                    <div class="logo-icon">A</div>
+                    <span><?php echo SITE_NAME; ?></span>
+                </a>
+                
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <form class="search-form" action="shop.php" method="GET">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" name="search" class="search-input" 
+                               placeholder="Search for products, suppliers, manufacturers...">
+                    </form>
+                </div>
+                
+                <!-- Header Actions -->
+                <div class="header-actions">
+                    <!-- Cart Icon -->
+                    <a href="cart.php" class="header-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                        <span class="cart-text">Cart</span>
+                    </a>
+                    
+                    <!-- User Account -->
+                    <?php if (isLoggedIn()): ?>
+                        <a href="profile.php" class="header-account">
+                            <i class="fas fa-user"></i>
+                            <span>Account</span>
+                        </a>
+                    <?php else: ?>
+                        <a href="login.php" class="header-account">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span>Sign In</span>
+                        </a>
+                    <?php endif; ?>
+                </div>
             </div>
         </div>
 
@@ -87,17 +140,6 @@
                             <i class="fas fa-search"></i>
                         </button>
                     </form>
-                </div>
-                
-                <div class="mobile-nav-links">
-                    <a href="index.php" class="mobile-nav-link">
-                        <i class="fas fa-home"></i>
-                        Home
-                    </a>
-                    <a href="shop.php" class="mobile-nav-link">
-                        <i class="fas fa-shopping-bag"></i>
-                        Shop
-                    </a>
                 </div>
                 
                 <!-- Alibaba-style Navigation Menu -->

@@ -13,20 +13,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verifyCSRFToken($_POST['csrf_token'] ?? '')) {
         $error = 'Invalid security token. Please try again.';
     } else {
-        $country = sanitize($_POST['country'] ?? '');
-        $trade_role = 'buyer'; // All users are buyers (individual customers)
+        $name = sanitize($_POST['name'] ?? '');
         $email = sanitize($_POST['email'] ?? '');
         $password = $_POST['password'] ?? '';
         $confirm_password = $_POST['confirm_password'] ?? '';
-        $first_name = sanitize($_POST['first_name'] ?? '');
-        $last_name = sanitize($_POST['last_name'] ?? '');
         $phone = sanitize($_POST['phone'] ?? '');
-        $agree_terms = isset($_POST['agree_terms']);
         
         // Validation
-        if (empty($country) || empty($email) || empty($password) || 
-            empty($confirm_password) || empty($first_name) || 
-            empty($last_name) || empty($phone)) {
+        if (empty($name) || empty($email) || empty($password) || 
+            empty($confirm_password) || empty($phone)) {
             $error = 'Please fill in all required fields.';
         } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $error = 'Please enter a valid email address.';
@@ -34,10 +29,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = 'Password must be at least 6 characters long.';
         } elseif ($password !== $confirm_password) {
             $error = 'Passwords do not match.';
-        } elseif (strlen($phone) < 8 || strlen($phone) > 15) {
-            $error = 'Please enter a valid phone number (8-15 digits).';
-        } elseif (!$agree_terms) {
-            $error = 'Please agree to the terms and conditions.';
+        } elseif (strlen($phone) < 10) {
+            $error = 'Please enter a valid phone number.';
         } else {
             // Check if email already exists
             $existingUser = $db->fetch("SELECT id FROM users WHERE email = ?", [$email]);
@@ -51,12 +44,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $userId = $db->insert('users', [
                     'email' => $email,
                     'password' => $hashedPassword,
-                    'first_name' => $first_name,
-                    'last_name' => $last_name,
-                    'company_name' => null, // No company name for individual customers
+                    'first_name' => $name,
+                    'last_name' => '',
+                    'company_name' => null,
                     'phone' => $phone,
-                    'country' => $country,
-                    'trade_role' => $trade_role,
+                    'country' => 'India',
+                    'trade_role' => 'buyer',
                     'created_at' => date('Y-m-d H:i:s')
                 ]);
                 
@@ -64,10 +57,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     // Auto login
                     $_SESSION['user_id'] = $userId;
                     $_SESSION['user_email'] = $email;
-                    $_SESSION['user_name'] = $first_name . ' ' . $last_name;
-                    $_SESSION['user_role'] = $trade_role;
+                    $_SESSION['user_name'] = $name;
+                    $_SESSION['user_role'] = 'buyer';
                     
-                    $_SESSION['register_success'] = 'Welcome! Your customer account has been created successfully.';
+                    $_SESSION['register_success'] = 'Welcome! Your account has been created successfully.';
                     redirect('index.php');
                 } else {
                     $error = 'Registration failed. Please try again.';
@@ -85,11 +78,12 @@ $csrfToken = generateCSRFToken();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Customer Account - <?php echo SITE_NAME; ?></title>
+    <title>Register - <?php echo SITE_NAME; ?></title>
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/header-mobile.css">
 </head>
-<body>
+<body class="register-page">
     <!-- Security Scripts -->
     <script>
         document.addEventListener('contextmenu', function(e) { return true; });
@@ -111,37 +105,21 @@ $csrfToken = generateCSRFToken();
         });
     </script>
 
-    <div class="register-container">
-        <!-- Header -->
-        <header class="register-header">
-            <div class="container">
-                <a href="index.php" class="logo">
-                    <div class="logo-icon">A</div>
-                    Alibaba Clone
-                </a>
-                <div class="language-selector">
-                    <select>
-                        <option>English</option>
-                        <option>Hindi</option>
-                        <option>Spanish</option>
-                    </select>
-                </div>
-            </div>
-        </header>
+    <?php include 'includes/header.php'; ?>
 
+    <style>
+        /* Ensure index.php header styles work on register page */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+    </style>
+
+    <div class="register-container">
         <!-- Main Content -->
         <main class="register-main">
             <div class="container">
                 <div class="register-form-container">
-                    <!-- Promotional Banner -->
-                    <div class="promo-banner">
-                        <div class="promo-left">
-                            <i class="fas fa-gift"></i>
-                            <span>🌍 Welcome to our global store! Get 10% off your first order + FREE worldwide shipping</span>
-                        </div>
-                    </div>
-
-                    <h1>Create Customer Account</h1>
+                    <h1>Create Account</h1>
 
                     <?php if ($error): ?>
                         <div class="alert alert-error"><?php echo $error; ?></div>
@@ -154,56 +132,28 @@ $csrfToken = generateCSRFToken();
                     <form method="POST" class="register-form">
                         <input type="hidden" name="csrf_token" value="<?php echo $csrfToken; ?>">
                         
-                        <!-- Country/Region -->
+                        <!-- Full Name -->
                         <div class="form-group">
-                            <label class="form-label">* Country / Region</label>
-                            <select name="country" class="form-select" required>
-                                <option value="">Select Country</option>
-                                <option value="India" <?php echo ($_POST['country'] ?? '') === 'India' ? 'selected' : ''; ?>>🇮🇳 India</option>
-                                <option value="United States" <?php echo ($_POST['country'] ?? '') === 'United States' ? 'selected' : ''; ?>>🇺🇸 United States</option>
-                                <option value="United Kingdom" <?php echo ($_POST['country'] ?? '') === 'United Kingdom' ? 'selected' : ''; ?>>🇬🇧 United Kingdom</option>
-                                <option value="Canada" <?php echo ($_POST['country'] ?? '') === 'Canada' ? 'selected' : ''; ?>>🇨🇦 Canada</option>
-                                <option value="Australia" <?php echo ($_POST['country'] ?? '') === 'Australia' ? 'selected' : ''; ?>>🇦🇺 Australia</option>
-                                <option value="Germany" <?php echo ($_POST['country'] ?? '') === 'Germany' ? 'selected' : ''; ?>>🇩🇪 Germany</option>
-                                <option value="France" <?php echo ($_POST['country'] ?? '') === 'France' ? 'selected' : ''; ?>>🇫🇷 France</option>
-                                <option value="Japan" <?php echo ($_POST['country'] ?? '') === 'Japan' ? 'selected' : ''; ?>>🇯🇵 Japan</option>
-                                <option value="China" <?php echo ($_POST['country'] ?? '') === 'China' ? 'selected' : ''; ?>>🇨🇳 China</option>
-                                <option value="Brazil" <?php echo ($_POST['country'] ?? '') === 'Brazil' ? 'selected' : ''; ?>>🇧🇷 Brazil</option>
-                                <option value="United Arab Emirates" <?php echo ($_POST['country'] ?? '') === 'United Arab Emirates' ? 'selected' : ''; ?>>🇦🇪 United Arab Emirates</option>
-                                <option value="Saudi Arabia" <?php echo ($_POST['country'] ?? '') === 'Saudi Arabia' ? 'selected' : ''; ?>>🇸🇦 Saudi Arabia</option>
-                                <option value="Singapore" <?php echo ($_POST['country'] ?? '') === 'Singapore' ? 'selected' : ''; ?>>🇸🇬 Singapore</option>
-                                <option value="South Korea" <?php echo ($_POST['country'] ?? '') === 'South Korea' ? 'selected' : ''; ?>>🇰🇷 South Korea</option>
-                                <option value="Italy" <?php echo ($_POST['country'] ?? '') === 'Italy' ? 'selected' : ''; ?>>🇮🇹 Italy</option>
-                                <option value="Spain" <?php echo ($_POST['country'] ?? '') === 'Spain' ? 'selected' : ''; ?>>🇪🇸 Spain</option>
-                                <option value="Netherlands" <?php echo ($_POST['country'] ?? '') === 'Netherlands' ? 'selected' : ''; ?>>🇳🇱 Netherlands</option>
-                                <option value="South Africa" <?php echo ($_POST['country'] ?? '') === 'South Africa' ? 'selected' : ''; ?>>🇿🇦 South Africa</option>
-                                <option value="Mexico" <?php echo ($_POST['country'] ?? '') === 'Mexico' ? 'selected' : ''; ?>>🇲🇽 Mexico</option>
-                                <option value="Turkey" <?php echo ($_POST['country'] ?? '') === 'Turkey' ? 'selected' : ''; ?>>🇹🇷 Turkey</option>
-                            </select>
-                        </div>
-
-                        <!-- Customer Type Info -->
-                        <div class="form-group">
-                            <div class="info-box">
-                                <i class="fas fa-shopping-cart"></i>
-                                <span>🌍 Join thousands of satisfied customers worldwide! Create your account to start shopping.</span>
-                            </div>
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" name="name" class="form-input" 
+                                   placeholder="Enter your full name" required
+                                   value="<?php echo htmlspecialchars($_POST['name'] ?? ''); ?>">
                         </div>
 
                         <!-- Email -->
                         <div class="form-group">
-                            <label class="form-label">* Email</label>
+                            <label class="form-label">Email Address *</label>
                             <input type="email" name="email" class="form-input" 
-                                   placeholder="Your email will be set as account name" required
+                                   placeholder="Enter your email address" required
                                    value="<?php echo htmlspecialchars($_POST['email'] ?? ''); ?>">
                         </div>
 
                         <!-- Password -->
                         <div class="form-group">
-                            <label class="form-label">* Password</label>
+                            <label class="form-label">Password *</label>
                             <div class="password-group">
                                 <input type="password" name="password" class="form-input" id="password-input"
-                                       placeholder="Set the login password" required>
+                                       placeholder="Enter password (min. 6 characters)" required>
                                 <button type="button" class="password-toggle" onclick="togglePassword('password-input', 'password-icon')">
                                     <i class="fas fa-eye" id="password-icon"></i>
                                 </button>
@@ -212,52 +162,28 @@ $csrfToken = generateCSRFToken();
 
                         <!-- Confirm Password -->
                         <div class="form-group">
-                            <label class="form-label">* Confirm password</label>
+                            <label class="form-label">Confirm Password *</label>
                             <div class="password-group">
                                 <input type="password" name="confirm_password" class="form-input" id="confirm-password-input"
-                                       placeholder="Enter your login password again to continue" required>
+                                       placeholder="Re-enter your password" required>
                                 <button type="button" class="password-toggle" onclick="togglePassword('confirm-password-input', 'confirm-password-icon')">
                                     <i class="fas fa-eye" id="confirm-password-icon"></i>
                                 </button>
                             </div>
                         </div>
 
-
-                        <!-- Full Name -->
-                        <div class="form-group">
-                            <label class="form-label">* Full name</label>
-                            <div class="name-group">
-                                <input type="text" name="first_name" class="form-input" 
-                                       placeholder="Please enter your first name" required
-                                       value="<?php echo htmlspecialchars($_POST['first_name'] ?? ''); ?>">
-                                <input type="text" name="last_name" class="form-input" 
-                                       placeholder="Please enter your last name" required
-                                       value="<?php echo htmlspecialchars($_POST['last_name'] ?? ''); ?>">
-                            </div>
-                        </div>
-
                         <!-- Phone -->
                         <div class="form-group">
-                            <label class="form-label">* Phone Number</label>
-                            <input type="text" name="phone" class="form-input" 
-                                   placeholder="Enter your phone number with country code (e.g., +91 9876543210)" required
+                            <label class="form-label">Phone Number *</label>
+                            <input type="tel" name="phone" class="form-input" 
+                                   placeholder="Enter your phone number" required
                                    value="<?php echo htmlspecialchars($_POST['phone'] ?? ''); ?>">
-                        </div>
-
-                        <!-- Terms and Conditions -->
-                        <div class="form-group">
-                            <label class="checkbox-label">
-                                <input type="checkbox" name="agree_terms" required>
-                                <span>I agree to the <a href="#" class="terms-link">Terms of Service</a>, 
-                                <a href="#" class="terms-link">Privacy Policy</a>, and 
-                                <a href="#" class="terms-link">Customer Agreement</a>. 
-                                I also agree to receive promotional emails and updates about new products.</span>
-                            </label>
                         </div>
 
                         <!-- Submit Button -->
                         <button type="submit" class="btn btn-primary btn-large">
-                            Create Customer Account
+                            <i class="fas fa-user-plus"></i>
+                            Register Now
                         </button>
                     </form>
 
@@ -274,142 +200,65 @@ $csrfToken = generateCSRFToken();
         .register-container {
             min-height: 100vh;
             background: #f5f5f5;
-        }
-
-        .register-header {
-            background: white;
-            padding: 15px 0;
-            border-bottom: 1px solid #e5e5e5;
-        }
-
-        .register-header .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .language-selector select {
-            padding: 8px 12px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            background: white;
+            padding-top: 20px;
         }
 
         .register-main {
-            padding: 40px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .register-main .container {
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+            padding: 0;
         }
 
         .register-form-container {
-            max-width: 600px;
-            margin: 0 auto;
             background: white;
             padding: 40px;
             border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        .promo-banner {
-            background: #ff6600;
-            color: white;
-            padding: 15px 20px;
-            border-radius: 8px;
-            margin-bottom: 30px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         }
 
         .register-form-container h1 {
             font-size: 28px;
-            font-weight: bold;
+            font-weight: 700;
             margin-bottom: 30px;
+            color: #111;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
             color: #333;
-            text-align: center;
-        }
-
-        .info-box {
-            background: #e8f4fd;
-            border: 1px solid #b3d9ff;
-            padding: 15px;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: #0066cc;
             font-size: 14px;
         }
 
-        .info-box i {
-            color: #0066cc;
-        }
-
-        .name-group {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-
-
-        .checkbox-label {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            cursor: pointer;
+        .form-input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
             font-size: 14px;
-            line-height: 1.5;
+            transition: all 0.2s ease;
         }
 
-        .checkbox-label input[type="checkbox"] {
-            margin-top: 2px;
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
         }
 
-        .terms-link {
-            color: #ff6600;
-            text-decoration: none;
-        }
-
-        .terms-link:hover {
-            text-decoration: underline;
-        }
-
-        .form-footer {
-            text-align: center;
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 1px solid #e5e5e5;
-        }
-
-        .form-footer p {
-            color: #666;
-        }
-
-        .form-footer a {
-            color: #ff6600;
-            text-decoration: none;
-        }
-
-        .form-footer a:hover {
-            text-decoration: underline;
-        }
-
-        @media (max-width: 768px) {
-            .register-form-container {
-                margin: 20px;
-                padding: 30px 20px;
-            }
-
-            .name-group {
-                grid-template-columns: 1fr;
-            }
-
-
-            .radio-group {
-                flex-direction: column;
-                gap: 10px;
-            }
-        }
-
-        /* Password Group Styles */
         .password-group {
             position: relative;
             display: flex;
@@ -430,7 +279,7 @@ $csrfToken = generateCSRFToken();
             color: #666;
             cursor: pointer;
             padding: 8px;
-            border-radius: 4px;
+            border-radius: 6px;
             transition: all 0.3s ease;
             display: flex;
             align-items: center;
@@ -438,32 +287,149 @@ $csrfToken = generateCSRFToken();
         }
 
         .password-toggle:hover {
-            background: rgba(0, 0, 0, 0.05);
-            color: #333;
-        }
-
-        .password-toggle:focus {
-            outline: none;
-            background: rgba(0, 123, 255, 0.1);
-            color: #007bff;
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
         }
 
         .password-toggle i {
             font-size: 16px;
-            transition: all 0.3s ease;
+        }
+
+        .btn-large {
+            width: 100%;
+            padding: 14px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .btn-large:hover {
+            background: #5568d3;
+        }
+
+        .btn-large:active {
+            background: #4557c2;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .form-footer p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        .form-footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .alert-error {
+            background: #fee;
+            color: #c33;
+            border: 1px solid #fcc;
+        }
+
+        .alert-success {
+            background: #efe;
+            color: #3c3;
+            border: 1px solid #cfc;
+        }
+
+        @media (max-width: 768px) {
+            .register-container {
+                padding-top: 20px;
+            }
+
+            .register-main {
+                padding: 20px 15px;
+            }
+
+            .register-form-container {
+                padding: 30px 25px;
+            }
+
+            .register-form-container h1 {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .register-container {
+                padding-top: 15px;
+            }
+
+            .register-main {
+                padding: 15px;
+            }
+
+            .register-form-container {
+                padding: 25px 20px;
+            }
+
+            .register-form-container h1 {
+                font-size: 22px;
+            }
+
+            .form-input {
+                padding: 11px 12px;
+                font-size: 14px;
+            }
+
+            .btn-large {
+                padding: 12px;
+                font-size: 14px;
+            }
         }
     </style>
 
     <script>
         // Form validation
         document.querySelector('.register-form').addEventListener('submit', function(e) {
+            const name = this.querySelector('input[name="name"]').value;
+            const email = this.querySelector('input[name="email"]').value;
             const password = this.querySelector('input[name="password"]').value;
             const confirmPassword = this.querySelector('input[name="confirm_password"]').value;
             const phone = this.querySelector('input[name="phone"]').value;
             
-            if (password !== confirmPassword) {
+            if (name.trim().length < 2) {
                 e.preventDefault();
-                alert('Passwords do not match!');
+                alert('Please enter your full name!');
+                return false;
+            }
+            
+            if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+                e.preventDefault();
+                alert('Please enter a valid email address!');
                 return false;
             }
             
@@ -473,19 +439,17 @@ $csrfToken = generateCSRFToken();
                 return false;
             }
             
-            if (phone.length < 8 || phone.length > 20) {
+            if (password !== confirmPassword) {
                 e.preventDefault();
-                alert('Please enter a valid phone number (8-20 characters with country code)!');
+                alert('Passwords do not match!');
                 return false;
             }
-        });
-
-        // Terms links
-        document.querySelectorAll('.terms-link').forEach(link => {
-            link.addEventListener('click', function(e) {
+            
+            if (phone.length < 10) {
                 e.preventDefault();
-                alert('Terms and conditions page would be implemented here');
-            });
+                alert('Please enter a valid phone number (at least 10 digits)!');
+                return false;
+            }
         });
 
         // Password toggle functionality
