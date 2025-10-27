@@ -119,9 +119,9 @@ $csrfToken = generateCSRFToken();
                         <h2>Automotive</h2>
                         <p>Car accessories and automotive parts</p>
                         <a href="shop.php" class="slide-btn">Shop Now</a>
-                    </div>
                 </div>
             </div>
+        </div>
 
             <!-- Slider Navigation (Hidden) -->
             <div class="slider-nav" style="display: none;">
@@ -152,8 +152,8 @@ $csrfToken = generateCSRFToken();
                 <span><?php echo htmlspecialchars($_SESSION['login_success']); ?></span>
                 <button type="button" class="alert-close" onclick="this.parentElement.parentElement.remove();">
                     <i class="fas fa-times"></i>
-                </button>
-                        </div>
+                        </button>
+                </div>
         </div>
         <?php unset($_SESSION['login_success']); ?>
     <?php endif; ?>
@@ -166,8 +166,8 @@ $csrfToken = generateCSRFToken();
                 <button type="button" class="alert-close" onclick="this.parentElement.parentElement.remove();">
                     <i class="fas fa-times"></i>
                 </button>
-                        </div>
-        </div>
+                    </div>
+                    </div>
         <?php unset($_SESSION['logout_success']); ?>
     <?php endif; ?>
 
@@ -179,10 +179,10 @@ $csrfToken = generateCSRFToken();
                 <button type="button" class="alert-close" onclick="this.parentElement.parentElement.remove();">
                     <i class="fas fa-times"></i>
                 </button>
-                        </div>
+                    </div>
         </div>
         <?php unset($_SESSION['register_success']); ?>
-    <?php endif; ?>
+                        <?php endif; ?>
 
     <!-- Flipkart Style Text Content -->
     <section class="flipkart-text-content">
@@ -190,11 +190,11 @@ $csrfToken = generateCSRFToken();
             <div class="text-block">
                 <h3>Shop Smart, Save More</h3>
                 <p>Discover amazing deals on millions of products across all categories. From electronics to fashion, home to beauty - find everything you need at unbeatable prices.</p>
-                        </div>
+                    </div>
             <div class="text-block">
                 <h3>Free Delivery</h3>
                 <p>Enjoy free shipping on orders above ₹499. Fast and reliable delivery to your doorstep with our trusted logistics partners.</p>
-                    </div>
+                </div>
             <div class="text-block">
                 <h3>Easy Returns</h3>
                 <p>Not satisfied with your purchase? Return any item within 30 days for a full refund. No questions asked policy.</p>
@@ -202,7 +202,7 @@ $csrfToken = generateCSRFToken();
             <div class="text-block">
                 <h3>Secure Shopping</h3>
                 <p>Your personal information and payments are protected with bank-level security encryption. Shop with confidence.</p>
-            </div>
+        </div>
             <div class="text-block">
                 <h3>24/7 Support</h3>
                 <p>Our customer support team is available round the clock to help you with any queries or concerns.</p>
@@ -251,7 +251,7 @@ $csrfToken = generateCSRFToken();
                             <i class="fas fa-user-plus"></i>
                             Join Free
                         </a>
-                    </div>
+                </div>
                 </div>
                 <div class="hero-right">
                     <div class="hero-image">
@@ -262,8 +262,8 @@ $csrfToken = generateCSRFToken();
                                 <span class="mini-cat">📱 Phones</span>
                                 <span class="mini-cat">💻 Laptops</span>
                                 <span class="mini-cat">🎧 Audio</span>
-                            </div>
-                        </div>
+            </div>
+            </div>
                         <div class="floating-card card-2" data-category="fashion" onclick="navigateToCategory('fashion')">
                             <i class="fas fa-tshirt"></i>
                             <span>Fashion</span>
@@ -271,8 +271,8 @@ $csrfToken = generateCSRFToken();
                                 <span class="mini-cat">👕 Clothing</span>
                                 <span class="mini-cat">👟 Shoes</span>
                                 <span class="mini-cat">💍 Accessories</span>
-                            </div>
-                        </div>
+                </div>
+                </div>
                         <div class="floating-card card-3" data-category="home-garden" onclick="navigateToCategory('home-garden')">
                             <i class="fas fa-home"></i>
                             <span>Home & Garden</span>
@@ -280,7 +280,7 @@ $csrfToken = generateCSRFToken();
                                 <span class="mini-cat">🏠 Furniture</span>
                                 <span class="mini-cat">🌱 Garden</span>
                                 <span class="mini-cat">🛏️ Bedding</span>
-                            </div>
+            </div>
                         </div>
                         <div class="floating-card card-4" data-category="automotive" onclick="navigateToCategory('automotive')">
                             <i class="fas fa-car"></i>
@@ -289,7 +289,7 @@ $csrfToken = generateCSRFToken();
                                 <span class="mini-cat">🚗 Cars</span>
                                 <span class="mini-cat">🛠️ Parts</span>
                                 <span class="mini-cat">⛽ Accessories</span>
-                            </div>
+                        </div>
                         </div>
                         <div class="floating-card card-5" data-category="sports--fitness" onclick="navigateToCategory('sports--fitness')">
                             <i class="fas fa-futbol"></i>
@@ -298,7 +298,7 @@ $csrfToken = generateCSRFToken();
                                 <span class="mini-cat">⚽ Sports</span>
                                 <span class="mini-cat">💪 Fitness</span>
                                 <span class="mini-cat">🏃 Outdoor</span>
-                            </div>
+                        </div>
                         </div>
                         <div class="floating-card card-6" data-category="beauty--care" onclick="navigateToCategory('beauty--care')">
                             <i class="fas fa-palette"></i>
@@ -307,7 +307,7 @@ $csrfToken = generateCSRFToken();
                                 <span class="mini-cat">💄 Makeup</span>
                                 <span class="mini-cat">🧴 Skincare</span>
                                 <span class="mini-cat">💅 Beauty</span>
-                            </div>
+                    </div>
                         </div>
                         <div class="floating-card card-7" data-category="books--media" onclick="navigateToCategory('books--media')">
                             <i class="fas fa-book"></i>
@@ -325,7 +325,7 @@ $csrfToken = generateCSRFToken();
                                 <span class="mini-cat">🥗 Food</span>
                                 <span class="mini-cat">🥤 Beverages</span>
                                 <span class="mini-cat">🧴 Household</span>
-                            </div>
+                    </div>
                         </div>
                     </div>
                 </div>

@@ -120,7 +120,7 @@ $csrfToken = generateCSRFToken();
                 <!-- Logo -->
                 <a href="index.php" class="logo">
                     <div class="logo-icon">A</div>
-                    Alibaba Clone
+                    Alibaba Cloneoo
                 </a>
 
                 <!-- Search Bar -->

@@ -8,7 +8,7 @@
         <!-- Logo -->
         <a href="index.php" class="flipkart-logo">
             <div class="flipkart-logo-icon">A</div>
-            <span class="logo-text">Alibaba</span>
+            <span class="logo-text">Alibabakk</span>
         </a>
         
         <!-- Blank Space (flex-grow) -->
@@ -30,7 +30,7 @@
         <!-- Cart Icon -->
         <a href="cart.php" class="flipkart-cart-btn">
             <i class="fas fa-shopping-cart"></i>
-            <span class="flipkart-cart-count">0</span>
+            <span class="flipkart-cart-count" id="mobile-cart-count"><?php echo getCartCount(); ?></span>
         </a>
     </div>
 
@@ -79,13 +79,13 @@
         <!-- Main Header -->
         <div class="header-main">
             <div class="container">
-                <!-- Logo -->
-                <a href="index.php" class="logo">
+                <!-- Logo - Desktop Only -->
+                <a href="index.php" class="logo desktop-only">
                     <div class="logo-icon">A</div>
                     <span><?php echo SITE_NAME; ?></span>
                 </a>
                 
-                <!-- Search Bar -->
+                <!-- Search Bar - Always Visible -->
                 <div class="search-container">
                     <form class="search-form" action="shop.php" method="GET">
                         <i class="fas fa-search search-icon"></i>
@@ -94,12 +94,12 @@
                     </form>
                 </div>
                 
-                <!-- Header Actions -->
-                <div class="header-actions">
+                <!-- Header Actions - Desktop Only -->
+                <div class="header-actions desktop-only">
                     <!-- Cart Icon -->
                     <a href="cart.php" class="header-cart">
                         <i class="fas fa-shopping-cart"></i>
-                        <span class="cart-count">0</span>
+                        <span class="cart-count" id="desktop-cart-count"><?php echo getCartCount(); ?></span>
                         <span class="cart-text">Cart</span>
                     </a>
                     

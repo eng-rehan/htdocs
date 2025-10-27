@@ -87,6 +87,28 @@ function generateSlug($text) {
     return trim($text, '-');
 }
 
+function getCartCount() {
+    global $db;
+    
+    if (isLoggedIn()) {
+        try {
+            $userId = $_SESSION['user_id'];
+            $query = "SELECT SUM(quantity) as total FROM cart WHERE user_id = ?";
+            $stmt = $db->query($query, [$userId]);
+            $row = $stmt->fetch();
+            return $row['total'] ?? 0;
+        } catch (Exception $e) {
+            return 0;
+        }
+    } else {
+        // For guest users, use session-based cart
+        if (!isset($_SESSION['cart'])) {
+            $_SESSION['cart'] = [];
+        }
+        return array_sum($_SESSION['cart']);
+    }
+}
+
 function uploadFile($file, $directory = 'products') {
     if (!isset($file['tmp_name']) || empty($file['tmp_name'])) {
         return false;

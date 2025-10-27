@@ -1334,21 +1334,57 @@ $csrfToken = generateCSRFToken();
             button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Adding...';
             button.disabled = true;
             
-            // Simulate API call
-            setTimeout(() => {
-                button.innerHTML = '<i class="fas fa-check"></i> Added!';
-                button.style.background = 'linear-gradient(135deg, #28a745, #20c997)';
-                
-                // Show success message
-                showNotification('Product added to cart successfully!', 'success');
-                
-                // Reset button after 2 seconds
-                setTimeout(() => {
+            // Make AJAX request to add product to cart
+            fetch('api/add_to_cart.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'product_id=' + productId + '&quantity=1'
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    button.innerHTML = '<i class="fas fa-check"></i> Added!';
+                    button.style.background = 'linear-gradient(135deg, #28a745, #20c997)';
+                    
+                    // Update cart count in header
+                    updateCartCount(data.cart_count);
+                    
+                    // Show success message
+                    showNotification(data.message, 'success');
+                    
+                    // Reset button after 2 seconds
+                    setTimeout(() => {
+                        button.innerHTML = originalText;
+                        button.disabled = false;
+                        button.style.background = '';
+                    }, 2000);
+                } else {
                     button.innerHTML = originalText;
                     button.disabled = false;
-                    button.style.background = '';
-                }, 2000);
-            }, 1000);
+                    showNotification(data.message, 'error');
+                }
+            })
+            .catch(error => {
+                button.innerHTML = originalText;
+                button.disabled = false;
+                showNotification('Error adding product to cart. Please try again.', 'error');
+                console.error('Error:', error);
+            });
+        }
+        
+        // Update cart count in header
+        function updateCartCount(count) {
+            const mobileCartCount = document.getElementById('mobile-cart-count');
+            const desktopCartCount = document.getElementById('desktop-cart-count');
+            
+            if (mobileCartCount) {
+                mobileCartCount.textContent = count;
+            }
+            if (desktopCartCount) {
+                desktopCartCount.textContent = count;
+            }
         }
 
         // Buy Now function

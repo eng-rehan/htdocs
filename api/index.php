@@ -127,12 +127,7 @@ $csrfToken = generateCSRFToken();
         <!-- Main Header -->
         <div class="header-main">
             <div class="container">
-                <!-- Logo -->
-                <a href="index.php" class="logo">
-                    <div class="logo-icon">A</div>
-                    Alibaba Clone
-                </a>
-
+                
                 <!-- Search Bar -->
                 <div class="search-container">
                     <form class="search-form" action="index.php" method="GET">
